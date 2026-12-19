@@ -49,7 +49,7 @@ type DotGridProps = {
 
 /* ------------------ Utils ------------------ */
 
-const throttle = <T extends (...args: any[]) => void>(
+const throttle = <T extends (...args: never[]) => void>(
 	func: T,
 	limit: number,
 ): ((...args: Parameters<T>) => void) => {
@@ -212,7 +212,9 @@ const DotGrid = ({
 
 		if (typeof ResizeObserver !== "undefined") {
 			ro = new ResizeObserver(buildGrid);
-			wrapperRef.current && ro.observe(wrapperRef.current);
+			if (wrapperRef.current) {
+				ro.observe(wrapperRef.current);
+			}
 		} else {
 			window.addEventListener("resize", buildGrid);
 		}

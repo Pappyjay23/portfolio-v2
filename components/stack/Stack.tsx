@@ -50,7 +50,7 @@ const Stack = () => {
 				<div className='flex flex-col mb-10'>
 					<div className='flex items-center gap-2 mb-2'>
 						<div className='w-2 h-2 rounded-full bg-foreground animate-pulse' />
-						<span className='text-[10px] uppercase tracking-[0.3em] font-bold'>
+						<span className='text-[11px] uppercase tracking-[0.3em] font-bold'>
 							Toolkit
 						</span>
 					</div>
@@ -64,7 +64,7 @@ const Stack = () => {
 						<div
 							key={i}
 							className='stack-category bg-background p-6 md:p-8 group'>
-							<h3 className='text-[10px] uppercase tracking-[0.2em] text-gray-500 mb-6 font-bold text-center md:text-left'>
+							<h3 className='text-[11px] uppercase tracking-[0.2em] text-gray-400 mb-6 font-bold text-center md:text-left'>
 								{category.title}
 							</h3>
 

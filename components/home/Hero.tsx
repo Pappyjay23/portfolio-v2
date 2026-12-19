@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { FiDownload } from "react-icons/fi";
 import DotGrid from "@/components/home/DotGrid";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { handleScroll } from "@/lib/utils";
-import { CONTACT_HREF } from "@/lib/constants";
+import { CONTACT_HREF, SOCIAL_LINKS } from "@/lib/constants";
 
 const Hero = ({ introReady = true }: { introReady?: boolean }) => {
 	const [isVisible, setIsVisible] = useState(false);
@@ -56,8 +57,8 @@ const Hero = ({ introReady = true }: { introReady?: boolean }) => {
 						isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
 					}`}>
 					<div className='px-4 py-2 border border-gray-700 rounded-full'>
-						<p className='text-[10px] md:text-xs uppercase tracking-[0.3em] text-gray-400'>
-							Software Engineer
+						<p className='text-[10px] md:text-xs uppercase tracking-[0.3em] text-gray-300'>
+							Senior Software Engineer
 						</p>
 					</div>
 				</div>
@@ -66,51 +67,92 @@ const Hero = ({ introReady = true }: { introReady?: boolean }) => {
 					className={`text-3xl md:text-5xl lg:text-6xl font-light mb-4 md:mb-6 leading-tight transition-all duration-1000 delay-500 ${
 						isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
 					}`}>
-					Building elegant solutions
-					<br className='hidden md:block' /> for complex problems
+					Building polished web products,{" "}
+					<br className='hidden md:block' /> end to end.
 				</h1>
 
 				<p
-					className={`text-sm md:text-lg text-gray-400 max-w-2xl mx-auto mb-9 md:mb-12 transition-all duration-1000 delay-700 ${
+					className={`text-sm md:text-lg text-gray-300 max-w-2xl mx-auto mb-6 md:mb-8 transition-all duration-1000 delay-700 ${
 						isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
 					}`}>
-					Specialized in React, TypeScript, and modern web technologies to
-					create scalable, performant, accessible, and beautiful user experiences.
+					Frontend-first and full-stack capable — 4+ years with React,
+					Next.js, TypeScript and Node.js, shipping fast, accessible products
+					and the APIs behind them.
 				</p>
+
+				{/* Proof points */}
+				<div
+					className={`flex flex-wrap justify-center items-center gap-x-5 gap-y-2 mb-8 md:mb-10 text-[11px] md:text-xs uppercase tracking-[0.14em] text-gray-400 transition-all duration-1000 delay-700 ${
+						isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+					}`}>
+					<span>4+ years experience</span>
+					<span className='hidden sm:inline text-gray-700'>•</span>
+					<span>1,000+ users on shipped PWA</span>
+					<span className='hidden sm:inline text-gray-700'>•</span>
+					<span>35% faster page loads</span>
+				</div>
 
 				{/* CTAs */}
 				<div
-					className={`flex gap-4 justify-center items-center transition-all duration-1000 delay-900 ${
+					className={`flex flex-wrap gap-3 justify-center items-center transition-all duration-1000 delay-900 ${
 						isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
 					}`}>
 					<button
 						onClick={() => handleScroll("projects")}
-						className='cursor-pointer group px-6 py-3 rounded-full bg-white border-2 text-black font-semibold capitalize tracking-normal text-[10px] md:text-xs transition-all duration-500 ease-in-out hover:bg-gray-200 relative overflow-hidden active:scale-95'>
+						className='cursor-pointer group px-6 py-3 rounded-full bg-white border-2 border-white text-black font-semibold tracking-normal text-xs transition-all duration-500 ease-in-out hover:bg-gray-200 relative overflow-hidden active:scale-95'>
 						<span className='relative z-10'>View my Work</span>
 						<div className='absolute inset-0 bg-linear-to-r from-transparent via-white to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000' />
 					</button>
 
 					<a
-						href={CONTACT_HREF}
-						className='cursor-pointer px-6 py-3 rounded-full border-2 border-white text-white font-semibold capitalize tracking-normal text-[10px] md:text-xs hover:bg-white hover:text-black transition-all duration-500 ease-in-out active:scale-95'>
-						Get In Touch
+						href='/Peace_Jinadu-Paul_Resume.pdf'
+						download='Peace_Jinadu-Paul_Resume.pdf'
+						className='inline-flex items-center gap-2 cursor-pointer px-6 py-3 rounded-full border-2 border-white text-white font-semibold tracking-normal text-xs hover:bg-white hover:text-black transition-all duration-500 ease-in-out active:scale-95'>
+						<FiDownload size={14} />
+						Download Resume
 					</a>
+
+					<a
+						href={CONTACT_HREF}
+						className='cursor-pointer px-6 py-3 rounded-full border-2 border-white/20 text-gray-200 font-semibold tracking-normal text-xs hover:border-white hover:text-white transition-all duration-500 ease-in-out active:scale-95'>
+						Get in touch
+					</a>
+
+					{SOCIAL_LINKS.filter((social) =>
+						["GitHub", "LinkedIn"].includes(social.name),
+					).map((social) => (
+						<a
+							key={social.name}
+							href={social.url}
+							target='_blank'
+							rel='noopener noreferrer'
+							aria-label={social.name}
+							title={social.name}
+							className='cursor-pointer h-11 w-11 flex items-center justify-center rounded-full border-2 border-white/20 text-gray-200 hover:border-white hover:text-white hover:bg-white/5 transition-all duration-500 ease-in-out active:scale-95'>
+							<span className='text-lg'>{social.icon}</span>
+						</a>
+					))}
 				</div>
 
 				{/* Tech stack pills */}
 				<div
-					className={`mt-10 md:mt-12 flex flex-wrap justify-center gap-3 transition-all duration-1000 delay-1000 ${
+					className={`mt-8 md:mt-10 flex flex-wrap justify-center gap-3 transition-all duration-1000 delay-1000 ${
 						isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
 					}`}>
-					{["React", "TypeScript", "Next.js", "Tailwind", "Node.js"].map(
-						(tech) => (
-							<span
-								key={tech}
-								className='px-4 py-2 text-[10px] md:text-xs uppercase tracking-wider text-gray-500 border border-gray-800 rounded-full hover:border-gray-600 hover:text-gray-300 transition-all duration-300 backdrop-blur-md'>
-								{tech}
-							</span>
-						),
-					)}
+					{[
+						"React",
+						"Next.js",
+						"TypeScript",
+						"Node.js",
+						"React Native",
+						"Tailwind CSS",
+					].map((tech) => (
+						<span
+							key={tech}
+							className='px-4 py-2 text-[11px] md:text-xs uppercase tracking-wider text-gray-400 border border-white/10 rounded-full hover:border-white/30 hover:text-gray-200 transition-all duration-300 backdrop-blur-md'>
+							{tech}
+						</span>
+					))}
 				</div>
 			</div>
 

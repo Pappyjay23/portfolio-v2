@@ -5,11 +5,26 @@ import { EXPERIENCE } from "@/lib/constants";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Plus } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const Experience = () => {
-	const [expandedId, setExpandedId] = useState<string | null>(null);
+	const [expandedId, setExpandedId] = useState<string | null>(
+		EXPERIENCE[0]?.id ?? null,
+	);
 	const containerRef = useRef(null);
+
+	// Open the current role by default so recruiters see scope immediately.
+	useEffect(() => {
+		const firstId = EXPERIENCE[0]?.id;
+		if (!firstId) return;
+		const content = document.getElementById(`content-${firstId}`);
+		const icon = document.getElementById(`icon-${firstId}`);
+		if (content) gsap.set(content, { height: "auto", opacity: 1 });
+		if (icon) gsap.set(icon, { rotate: 45 });
+		document
+			.querySelectorAll(`#content-${firstId} li`)
+			.forEach((li) => gsap.set(li, { x: 0, opacity: 1 }));
+	}, []);
 
 	const toggleAccordion = (id: string) => {
 		const isOpening = expandedId !== id;
@@ -69,12 +84,12 @@ const Experience = () => {
 					<div>
 						<div className='flex items-center gap-2 mb-2'>
 							<div className='w-2 h-2 rounded-full bg-foreground animate-pulse' />
-							<span className='text-[10px] uppercase tracking-[0.3em] font-bold text-gray-400'>
-								History
+							<span className='text-[11px] uppercase tracking-[0.3em] font-bold text-gray-400'>
+								Career
 							</span>
 						</div>
 						<h2 className='text-4xl lg:text-6xl font-medium tracking-tight'>
-							Experience <span className='text-gray-500'>Journal</span>
+							Experience
 						</h2>
 					</div>
 
@@ -82,9 +97,9 @@ const Experience = () => {
 						href='/Peace_Jinadu-Paul_Resume.pdf'
 						target='_blank'
 						rel='noopener noreferrer'
-						className='group flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold border-b border-white/10 pb-2 hover:border-white transition-all duration-300 mb-2 w-fit'>
+						className='group inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[11px] uppercase tracking-widest font-bold hover:border-white hover:bg-white/5 transition-all duration-300 mb-2 w-fit'>
 						View Resume
-						<ArrowUpRight className='w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5' />
+						<ArrowUpRight className='w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5' />
 					</a>
 				</div>
 
@@ -95,10 +110,10 @@ const Experience = () => {
 								onClick={() => toggleAccordion(item.id)}
 								className='w-full py-7 flex flex-col md:flex-row md:items-center justify-between text-left group cursor-pointer'>
 								<div className='flex flex-col gap-1'>
-									<span className='text-[10px] uppercase tracking-widest text-gray-500 font-bold'>
+									<span className='text-[11px] uppercase tracking-widest text-gray-400 font-bold'>
 										{item.period}
 									</span>
-									<h3 className='text-2xl md:text-3xl font-medium group-hover:text-gray-400 transition-colors'>
+									<h3 className='text-2xl md:text-3xl font-medium group-hover:text-gray-300 transition-colors'>
 										{item.company}
 									</h3>
 								</div>
@@ -108,7 +123,7 @@ const Experience = () => {
 										<span className='text-sm md:text-base font-light text-gray-200 tracking-wide'>
 											{item.role}
 										</span>
-										<span className='text-[10px] uppercase tracking-wide text-gray-600 font-bold'>
+										<span className='text-[11px] uppercase tracking-wide text-gray-500 font-bold'>
 											{item.location}
 										</span>
 									</div>
@@ -125,7 +140,7 @@ const Experience = () => {
 								className='overflow-hidden h-0 opacity-0'>
 								<div className='pb-12 grid grid-cols-1 md:grid-cols-3 gap-8'>
 									<div className='md:col-span-1'>
-										<p className='text-gray-400 text-xs md:text-sm leading-relaxed'>
+										<p className='text-gray-300 text-sm leading-relaxed'>
 											{item.description}
 										</p>
 									</div>
@@ -134,7 +149,7 @@ const Experience = () => {
 											{item.details.map((detail, index) => (
 												<li
 													key={index}
-													className='flex gap-4 text-xs md:text-sm text-gray-300 leading-relaxed opacity-0'>
+													className='flex gap-4 text-sm text-gray-300 leading-relaxed opacity-0'>
 													<span className='text-gray-600'>—</span>
 													{detail}
 												</li>
