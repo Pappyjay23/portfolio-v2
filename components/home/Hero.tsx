@@ -6,12 +6,14 @@ import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { handleScroll } from "@/lib/utils";
 import { CONTACT_HREF } from "@/lib/constants";
 
-const Hero = () => {
+const Hero = ({ introReady = true }: { introReady?: boolean }) => {
 	const [isVisible, setIsVisible] = useState(false);
 
 	useEffect(() => {
-		setTimeout(() => setIsVisible(true), 100);
-	}, []);
+		if (!introReady) return;
+		const timer = setTimeout(() => setIsVisible(true), 100);
+		return () => clearTimeout(timer);
+	}, [introReady]);
 
 	useScrollSpy("hero");
 	return (

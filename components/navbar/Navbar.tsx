@@ -1,7 +1,7 @@
 "use client";
 
 import { CONTACT_HREF } from "@/lib/constants";
-import { globalState, handleScroll } from "@/lib/utils";
+import { globalState, handleScroll, hasSeenIntro, INTRO_DURATION_MS } from "@/lib/utils";
 import gsap from "gsap";
 import Image from "next/image";
 import Link from "next/link";
@@ -124,9 +124,22 @@ const Navbar = () => {
 	}
 
 	useEffect(() => {
-		const delay = isHome && !globalState.hasPlayedIntro ? 7000 : 300;
-		const timer = setTimeout(() => setIsVisible(true), delay);
-		return () => clearTimeout(timer);
+		const isIntroPending = isHome && !hasSeenIntro();
+		const delay = isIntroPending ? INTRO_DURATION_MS + 200 : 300;
+		let timer = setTimeout(() => setIsVisible(true), delay);
+
+		const handleIntroComplete = () => {
+			if (!isHome) return;
+			clearTimeout(timer);
+			timer = setTimeout(() => setIsVisible(true), 200);
+		};
+
+		window.addEventListener("introComplete", handleIntroComplete);
+
+		return () => {
+			clearTimeout(timer);
+			window.removeEventListener("introComplete", handleIntroComplete);
+		};
 	}, [isHome, pathname]);
 
 	const transitionClass = isVisible

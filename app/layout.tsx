@@ -80,10 +80,22 @@ export default function RootLayout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
+	const isProduction = process.env.NODE_ENV === "production";
+
 	return (
-		<html lang='en'>
+		<html lang='en' suppressHydrationWarning>
 			<body
 				className={`${urbanist.variable} ${greatVibes.variable} font-sans antialiased`}>
+				{isProduction && (
+					<script
+						dangerouslySetInnerHTML={{
+							__html: `try{if(sessionStorage.getItem("portfolio-intro-seen")==="1"){document.documentElement.setAttribute("data-intro-seen","true")}}catch(e){}`,
+						}}
+					/>
+				)}
+				<noscript>
+					<style>{".loader-overlay{display:none!important}"}</style>
+				</noscript>
 				<div className='fixed top-0 left-0 w-full z-50 py-4 flex justify-center'>
 					<Navbar />
 				</div>
