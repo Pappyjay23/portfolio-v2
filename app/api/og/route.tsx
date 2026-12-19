@@ -111,7 +111,7 @@ export async function GET() {
 							textTransform: "uppercase",
 							display: "flex",
 						}}>
-						Software Engineer
+						Senior Software Engineer
 					</span>
 				</div>
 
@@ -146,7 +146,7 @@ export async function GET() {
 						textAlign: "center",
 						display: "flex",
 					}}>
-					Building elegant solutions for complex problems.
+					Building polished web products, end to end.
 				</p>
 
 				{/* Tech Stack Pills */}
@@ -158,7 +158,8 @@ export async function GET() {
 						marginTop: "24px",
 						justifyContent: "center",
 					}}>
-					{["React", "TypeScript", "Next.js", "Tailwind", "Node.js"].map((tech) => (
+					{["React", "Next.js", "TypeScript", "Node.js", "Tailwind CSS"].map(
+						(tech) => (
 						<div
 							key={tech}
 							style={{

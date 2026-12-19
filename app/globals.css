@@ -107,69 +107,115 @@ body {
 	);
 }
 
-/* Loader Styles */
-#signature-name {
-	animation: fill 2s ease forwards 5s;
+/* Intro scroll lock */
+html.intro-locked,
+body.intro-locked {
+	overflow: hidden;
 }
 
-#signature-name path {
+/* Loader Styles */
+html[data-intro-seen="true"] .loader-overlay {
+	display: none;
+}
+
+.loader-overlay {
+	opacity: 1;
+	transition: opacity var(--intro-fade, 350ms) ease;
+}
+
+.loader-overlay.is-exiting {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.loader-overlay #signature-name path {
 	stroke: transparent;
 }
 
+.loader-overlay:not(.is-playing) #signature-name {
+	opacity: 0;
+}
+
+.loader-overlay.is-playing #signature-name {
+	animation: fill var(--intro-fill, 550ms) ease forwards
+		var(--intro-fill-delay, 2500ms);
+}
+
+.loader-overlay.is-playing #signature-name path {
+	animation: line-anim var(--intro-draw, 1500ms) ease forwards
+		calc(var(--path-index, 0) * var(--intro-stagger, 70ms));
+}
+
 #signature-name path:nth-child(1) {
-	animation: line-anim 2s ease forwards 4.5s;
+	--path-index: 15;
 }
 #signature-name path:nth-child(2) {
-	animation: line-anim 2s ease forwards 4.2s;
+	--path-index: 14;
 }
 #signature-name path:nth-child(3) {
-	animation: line-anim 2s ease forwards 3.9s;
+	--path-index: 13;
 }
 #signature-name path:nth-child(4) {
-	animation: line-anim 2s ease forwards 3.6s;
+	--path-index: 12;
 }
 #signature-name path:nth-child(5) {
-	animation: line-anim 2s ease forwards 3.3s;
+	--path-index: 11;
 }
 #signature-name path:nth-child(6) {
-	animation: line-anim 2s ease forwards 3s;
+	--path-index: 10;
 }
 #signature-name path:nth-child(7) {
-	animation: line-anim 2s ease forwards 2.7s;
+	--path-index: 9;
 }
 #signature-name path:nth-child(8) {
-	animation: line-anim 2s ease forwards 2.4s;
+	--path-index: 8;
 }
 #signature-name path:nth-child(9) {
-	animation: line-anim 2s ease forwards 2.1s;
+	--path-index: 7;
 }
 #signature-name path:nth-child(10) {
-	animation: line-anim 2s ease forwards 1.8s;
+	--path-index: 6;
 }
 #signature-name path:nth-child(11) {
-	animation: line-anim 2s ease forwards 1.5s;
+	--path-index: 5;
 }
 #signature-name path:nth-child(12) {
-	animation: line-anim 2s ease forwards 1.2s;
+	--path-index: 4;
 }
 #signature-name path:nth-child(13) {
-	animation: line-anim 2s ease forwards 0.9s;
+	--path-index: 3;
 }
 #signature-name path:nth-child(14) {
-	animation: line-anim 2s ease forwards 0.6s;
+	--path-index: 2;
 }
 #signature-name path:nth-child(15) {
-	animation: line-anim 2s ease forwards 0.3s;
+	--path-index: 1;
 }
 #signature-name path:nth-child(16) {
-	animation: line-anim 2s ease forwards 0s;
+	--path-index: 0;
 }
 
 .subtitle {
 	color: white;
 	text-align: center;
 	opacity: 0;
-	animation: fadeIn 2s ease forwards 5s;
+}
+
+.loader-overlay.is-playing .subtitle {
+	animation: fadeIn var(--intro-subtitle, 600ms) ease forwards
+		var(--intro-subtitle-delay, 2000ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.loader-overlay {
+		display: none;
+	}
+
+	.loader-overlay.is-playing #signature-name,
+	.loader-overlay.is-playing #signature-name path,
+	.loader-overlay.is-playing .subtitle {
+		animation: none;
+	}
 }
 
 @keyframes line-anim {
@@ -266,4 +312,64 @@ body {
 }
 .animate-shimmer {
   animation: shimmer 2s infinite;
+}
+
+/* 404 page animations */
+@keyframes not-found-rise {
+	from {
+		opacity: 0;
+		transform: translateY(50px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes not-found-text {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes not-found-pop {
+	0% {
+		opacity: 0;
+		transform: scale(0.9);
+	}
+	70% {
+		opacity: 1;
+		transform: scale(1.03);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+.error-code {
+	animation: not-found-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.error-text {
+	animation: not-found-text 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+.back-home {
+	animation: not-found-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.error-code,
+	.error-text,
+	.back-home {
+		animation: none;
+		opacity: 1;
+		transform: none;
+	}
 }

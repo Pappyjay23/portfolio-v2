@@ -20,14 +20,13 @@ export default function SmoothScrollProvider({
 	const contentRef = useRef<HTMLDivElement>(null);
 	const pathname = usePathname();
 
-	const isTouch =
-		typeof window !== "undefined" &&
-		(navigator.maxTouchPoints > 0 ||
-			"ontouchstart" in window ||
-			ScrollTrigger.isTouch);
-
 	useLayoutEffect(() => {
 		if (!wrapperRef.current || !contentRef.current) return;
+
+		const isTouch =
+			navigator.maxTouchPoints > 0 ||
+			"ontouchstart" in window ||
+			ScrollTrigger.isTouch;
 
 		const prev = ScrollSmoother.get();
 		if (prev) prev.kill();

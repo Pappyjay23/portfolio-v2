@@ -16,14 +16,17 @@ const urbanist = Urbanist({
 });
 
 export const metadata: Metadata = {
-	title: "Peace Jinadu-Paul | Software Engineer",
+	title: "Peace Jinadu-Paul | Senior Software Engineer",
 	description:
-		"An innovative software engineer with a keen eye for aesthetics as well as experience building and maintaining responsive, functional, interactive and scalable web architectures.",
+		"Senior Software Engineer building polished, high-performance web products end to end — 4+ years across React, Next.js, TypeScript and Node.js.",
 	keywords: [
 		"Peace Jinadu-Paul",
-		"Front-End Engineer",
-		"Software Engineer",
+		"Senior Software Engineer",
+		"Frontend Engineer",
+		"Full-Stack Engineer",
+		"React Developer",
 		"Next.js Developer",
+		"TypeScript",
 		"Nigeria",
 		"Lagos",
 	],
@@ -31,25 +34,25 @@ export const metadata: Metadata = {
 	openGraph: {
 		type: "website",
 		url: "https://peacejp.dev",
-		title: "Peace Jinadu-Paul | Software Engineer",
+		title: "Peace Jinadu-Paul | Senior Software Engineer",
 		description:
-			"An innovative software engineer with a keen eye for aesthetics and experience building responsive, secure, and scalable digital products.",
+			"Senior Software Engineer building polished, high-performance web products end to end — frontend-first and full-stack capable.",
 		siteName: "Peace Jinadu-Paul Portfolio",
 		images: [
 			{
 				url: "https://peacejp.dev/api/og", // Recommended size: 1200x630
 				width: 1200,
 				height: 630,
-				alt: "Peace Jinadu-Paul | Software Engineer",
+				alt: "Peace Jinadu-Paul | Senior Software Engineer",
 			},
 		],
 	},
 	// Twitter
 	twitter: {
 		card: "summary_large_image",
-		title: "Peace Jinadu-Paul | Software Engineer",
+		title: "Peace Jinadu-Paul | Senior Software Engineer",
 		description:
-			"An innovative software engineer with a keen eye for aesthetics and experience building responsive, secure, and scalable web architectures.",
+			"Senior Software Engineer building polished, high-performance web products end to end — frontend-first and full-stack capable.",
 		creator: "@_pappy_jay_",
 		site: "@_pappy_jay_",
 		images: ["https://peacejp.dev/api/og"],
@@ -80,10 +83,22 @@ export default function RootLayout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
+	const isProduction = process.env.NODE_ENV === "production";
+
 	return (
-		<html lang='en'>
+		<html lang='en' suppressHydrationWarning>
 			<body
 				className={`${urbanist.variable} ${greatVibes.variable} font-sans antialiased`}>
+				{isProduction && (
+					<script
+						dangerouslySetInnerHTML={{
+							__html: `try{if(sessionStorage.getItem("portfolio-intro-seen")==="1"){document.documentElement.setAttribute("data-intro-seen","true")}}catch(e){}`,
+						}}
+					/>
+				)}
+				<noscript>
+					<style>{".loader-overlay{display:none!important}"}</style>
+				</noscript>
 				<div className='fixed top-0 left-0 w-full z-50 py-4 flex justify-center'>
 					<Navbar />
 				</div>

@@ -1,6 +1,6 @@
 <div align="center">
   <h1> 🌌 Peace Jinadu-Paul | Portfolio </h1>
-  <p><strong>Innovative Software Engineer & Aesthetic Architect</strong></p>
+  <p><strong>Senior Software Engineer — Frontend-first, Full-Stack capable</strong></p>
 
   <a href="https://peacejp.dev"><strong>View Live Site →</strong></a>
 </div>
@@ -17,12 +17,11 @@ Built with a focus on fluidity and performance, it leverages high-end motion lib
 <img width="1920" alt="Portfolio Preview" src="https://peacejp.dev/api/og" />
 
 ## 🛠 Tech Stack
-- **[Next.js 14](https://nextjs.org/)** – App Router architecture for optimized routing and SSR.
-- **[TypeScript](https://www.typescriptlang.org/)** – Ensuring type-safety and scalable code.
+- **[Next.js 16](https://nextjs.org/)** – App Router architecture with Turbopack for optimized development and builds.
+- **[React 19](https://react.dev/)** & **[TypeScript](https://www.typescriptlang.org/)** – Typed, component-driven UI architecture.
 - **[GSAP](https://gsap.com/)** – Complex orchestration of scroll-triggered and micro-interactive animations.
+- **[Tailwind CSS v4](https://tailwindcss.com/)** – Utility-first styling for a maintainable design system.
 - **[Playwright](https://playwright.dev/)** – End-to-end testing suite (configured for WebKit/Mobile Safari stability).
-- **[Tailwind CSS](https://tailwindcss.com/)** – Utility-first styling for a maintainable design system.
-- **[Shadcn/UI](https://ui.shadcn.com/)** – Radix-based accessible component foundations.
 
 ## 🚀 Engineering Highlights
 - **Motion Orchestration**: Seamless integration of GSAP's `ScrollSmoother` and `ScrollTrigger` for a high-end, cinematic feel.

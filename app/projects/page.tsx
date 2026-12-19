@@ -5,12 +5,10 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useRef } from "react";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 
 const Projects = () => {
-	const router = useRouter();
 	const containerRef = useRef(null);
 
 	useGSAP(
@@ -50,7 +48,7 @@ const Projects = () => {
 				<header className='projects-header mb-10 md:mb-16 max-w-3xl'>
 					<div className='flex items-center gap-2 mb-4'>
 						<div className='w-2 h-2 rounded-full bg-foreground animate-pulse' />
-						<span className='text-[10px] uppercase tracking-[0.3em] font-bold'>
+						<span className='text-[11px] uppercase tracking-[0.3em] font-bold'>
 							Full Archive
 						</span>
 					</div>
@@ -60,92 +58,99 @@ const Projects = () => {
 						<span className='text-gray-500'>& Case Studies</span>
 					</h2>
 
-					<p className='text-sm text-gray-300 leading-relaxed max-w-xl'>
-						A focused collection of product work—spanning concept, design, and
-						engineering.
+					<p className='text-sm md:text-base text-gray-300 leading-relaxed max-w-xl'>
+						A focused collection of product work — spanning frontend craft,
+						full-stack systems, motion and performance.
 					</p>
 				</header>
 
 				{/* Projects */}
-				<div className='space-y-24 md:space-y-24'>
+				<div className='space-y-20 md:space-y-28'>
 					{PROJECTS.map((project, index) => (
 						<article
-							key={project.title}
+							key={project.slug}
 							className={`project-item flex flex-col ${
 								index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-							} gap-10 md:gap-24 items-center`}>
+							} gap-10 md:gap-20 items-center`}>
 							{/* Image */}
-							<div
-								onClick={() =>
-									router.push(`/projects/${project.slug}`)
-								}
-								className='group relative w-full md:w-3/5 aspect-4/3 overflow-hidden rounded-[15px] md:rounded-[25px] bg-foreground/5 cursor-pointer'>
-								<div
-									className='absolute inset-0 bg-linear-to-r from-transparent via-white/10 to-transparent animate-shimmer'
-									style={{ backgroundSize: "200% 100%" }}
-								/>
-								<Image
-									src={project.backupImage || project.image}
-									alt={project.title}
-									width={1200}
-									height={800}
-									className='object-cover aspect-4/3 transition-transform duration-1000 ease-out group-hover:scale-105 relative z-10'
-								/>
+							<div className='group relative w-full md:w-3/5 aspect-4/3 overflow-hidden rounded-[15px] md:rounded-[25px] bg-foreground/5 border border-white/5'>
+								<Link
+									href={`/projects/${project.slug}`}
+									aria-label={`View ${project.title} case study`}
+									className='block h-full w-full'>
+									<Image
+										src={project.image}
+										alt={project.imageAlt}
+										fill
+										priority={index === 0}
+										quality={90}
+										sizes='(min-width: 1200px) 720px, (min-width: 768px) 60vw, 100vw'
+										className='object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03]'
+									/>
+								</Link>
 
 								{/* Overlay */}
-								<div className='absolute z-15 inset-0 bg-linear-to-b from-transparent to-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500' />
+								<div className='pointer-events-none absolute inset-0 bg-linear-to-t from-black/35 via-transparent to-transparent opacity-70' />
 
-								{/* Corner affordance */}
+								{/* Live demo */}
 								<a
 									href={project.link}
 									target='_blank'
 									rel='noopener noreferrer'
-									onClick={(e) => e.stopPropagation()}
-									className='absolute z-20 bottom-4 right-4 p-3 bg-white/10 backdrop-blur-md rounded-full border border-white/20 opacity-100 lg:opacity-0 group-hover:opacity-100 transition-all duration-500  hover:text-foreground -translate-y-2 group-hover:translate-y-0 flex items-center gap-2 lg:gap-0 lg:hover:gap-2 group/btn'>
-									<span className='text-[10px] font-bold capitalize max-w-25 lg:max-w-0 overflow-hidden group-hover/btn:max-w-25 transition-all duration-500 ease-in-out whitespace-nowrap'>
-										Live Demo
-									</span>
-									<FiArrowUpRight
-										size={15}
-										className='drop-shadow-lg group-hover/btn:rotate-45 transition-all duration-500 ease-in-out'
-									/>
+									aria-label={`Open ${project.title} live demo`}
+									className='absolute z-20 bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/50 px-3.5 py-2 text-[11px] font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-white/40 hover:bg-black/75 active:scale-95'>
+									Live Demo
+									<FiArrowUpRight size={14} />
 								</a>
 							</div>
 
 							{/* Content */}
-							<div className='w-full md:w-2/5 flex flex-col space-y-3'>
-								<span className='text-[10px] uppercase tracking-[0.25em] text-gray-400'>
-									0{index + 1} — {project.category}
-								</span>
+							<div className='w-full md:w-2/5 flex flex-col space-y-4'>
+								<div className='flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] uppercase tracking-[0.22em] text-gray-400 font-semibold'>
+									<span>0{index + 1}</span>
+									<span className='text-gray-600'>·</span>
+									<span>{project.category}</span>
+									<span className='text-gray-600'>·</span>
+									<span>{project.year}</span>
+								</div>
 
-								<h2 className='text-2xl lg:text-4xl font-medium tracking-tight'>
-									{project.title}
-								</h2>
+								<div>
+									<h2 className='text-2xl lg:text-4xl font-medium tracking-tight'>
+										<Link
+											href={`/projects/${project.slug}`}
+											className='transition-colors hover:text-gray-300'>
+											{project.title}
+										</Link>
+									</h2>
+									<p className='mt-1.5 text-xs uppercase tracking-[0.16em] text-gray-400 font-semibold'>
+										{project.scope}
+									</p>
+								</div>
 
-								<p className='text-gray-300 leading-relaxed text-sm'>
+								<p className='text-gray-300 leading-relaxed text-sm md:text-base'>
 									{project.description}
 								</p>
 
-								<div className='flex flex-wrap gap-2 pt-2'>
+								<div className='flex flex-wrap gap-2 pt-1'>
 									{project.tech.map((t) => (
 										<span
 											key={t}
-											className='text-[9px] uppercase tracking-[0.15em] font-bold text-gray-400'>
+											className='text-[11px] uppercase tracking-[0.1em] font-semibold text-gray-400 px-3 py-1.5 border border-white/10 rounded-full bg-white/[0.02]'>
 											{t}
 										</span>
 									))}
 								</div>
 
-								{/* Subtle CTA */}
-								<div className='pt-4 mt-0 md:mt-4'>
+								{/* CTA */}
+								<div className='pt-3'>
 									<Link
 										href={`/projects/${project.slug}`}
-										className='group inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em]'>
+										className='group inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-gray-200 hover:text-white transition-colors'>
 										<span>View case study</span>
 										<span className='relative flex items-center'>
 											<span className='w-4 h-px bg-white transition-all duration-500 group-hover:w-6' />
 											<FiArrowRight
-												className='absolute right-0 opacity-100 lg:opacity-0 translate-x-2 lg:-translate-x-1 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-500'
+												className='absolute right-0 translate-x-0 transition-transform duration-300 group-hover:translate-x-1'
 												size={14}
 											/>
 										</span>

@@ -1,13 +1,13 @@
 "use client";
 
 import { CONTACT_HREF } from "@/lib/constants";
-import { globalState, handleScroll } from "@/lib/utils";
+import { globalState, handleScroll, hasSeenIntro, INTRO_DURATION_MS } from "@/lib/utils";
 import gsap from "gsap";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import { FiArrowLeft } from "react-icons/fi";
+import { FiArrowLeft, FiDownload } from "react-icons/fi";
 import { GoPerson } from "react-icons/go";
 import { HiOutlineSquare3Stack3D } from "react-icons/hi2";
 import { IoBriefcaseOutline } from "react-icons/io5";
@@ -20,6 +20,7 @@ const navItemsList = [
 				src='/profile.jpg'
 				alt='Profile'
 				fill
+				sizes='40px'
 				className='object-cover object-top scale-[1.2] group-hover:scale-[1.4] border-0 outline-none transition-transform duration-500 ease-in-out rounded-full'
 			/>
 		),
@@ -86,6 +87,9 @@ const NavItem = ({
 	return (
 		<button
 			onClick={handleClick}
+			aria-label={label}
+			aria-current={isActive ? "true" : undefined}
+			title={label}
 			className='group relative flex items-center justify-center cursor-pointer outline-none'>
 			<div
 				className={`h-10 w-10 rounded-full flex justify-center items-center threed-effect active:scale-95 transform-gpu will-change-transform transition-all duration-500 ease-in-out group-hover:grayscale-0 outline-none border
@@ -101,7 +105,7 @@ const NavItem = ({
 			</div>
 
 			{/* Tooltip */}
-			<span className='absolute -bottom-10 left-1/2 -translate-x-1/2 px-3 py-1 bg-black/90 text-white text-[9px] uppercase tracking-[0.2em] rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap font-medium'>
+			<span className='absolute -bottom-10 left-1/2 -translate-x-1/2 px-3 py-1 bg-black/90 text-white text-[10px] uppercase tracking-[0.2em] rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap font-medium'>
 				{label}
 			</span>
 		</button>
@@ -124,9 +128,22 @@ const Navbar = () => {
 	}
 
 	useEffect(() => {
-		const delay = isHome && !globalState.hasPlayedIntro ? 7000 : 300;
-		const timer = setTimeout(() => setIsVisible(true), delay);
-		return () => clearTimeout(timer);
+		const isIntroPending = isHome && !hasSeenIntro();
+		const delay = isIntroPending ? INTRO_DURATION_MS + 200 : 300;
+		let timer = setTimeout(() => setIsVisible(true), delay);
+
+		const handleIntroComplete = () => {
+			if (!isHome) return;
+			clearTimeout(timer);
+			timer = setTimeout(() => setIsVisible(true), 200);
+		};
+
+		window.addEventListener("introComplete", handleIntroComplete);
+
+		return () => {
+			clearTimeout(timer);
+			window.removeEventListener("introComplete", handleIntroComplete);
+		};
 	}, [isHome, pathname]);
 
 	const transitionClass = isVisible
@@ -153,7 +170,8 @@ const Navbar = () => {
 				}`}>
 				<button
 					onClick={handleBack}
-					className='group flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] font-bold text-foreground cursor-pointer backdrop-blur-md bg-background/5 p-2 md:p-1 rounded-full shadow-background/30 shadow-xs'>
+					aria-label='Go back'
+					className='group flex items-center gap-2 text-[11px] uppercase tracking-[0.3em] font-bold text-foreground cursor-pointer backdrop-blur-md bg-background/5 p-2 md:p-1 rounded-full shadow-background/30 shadow-xs'>
 					<span className='hidden md:block w-8 h-px bg-foreground transition-all duration-500 group-hover:w-12' />
 
 					<span className='hidden md:block'>Go Back</span>
@@ -164,19 +182,31 @@ const Navbar = () => {
 				<Link
 					href='/'
 					onClick={() => (globalState.activeSection = "hero")}
-					className='absolute left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.4em] font-bold transition-all duration-500 ease-in-out backdrop-blur-md bg-background/5 p-2 px-4 md:p-1 md:px-3 rounded-full shadow-background/30 shadow-xs'>
+					className='absolute left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-[0.4em] font-bold transition-all duration-500 ease-in-out backdrop-blur-md bg-background/5 p-2 px-4 md:p-1 md:px-3 rounded-full shadow-background/30 shadow-xs'>
 					Index
 				</Link>
 
-				<a
-					href={CONTACT_HREF}
-					className='px-3 md:px-4 py-0.5 md:py-1.5 bg-foreground outline-0 border-0 text-black rounded-full font-bold transition-all duration-300 hover:bg-gray-200 active:scale-95 items-center justify-center flex gap-1 shadow-background/30 shadow-xs'>
-					<span className='text-[10px] md:text-xs mt-0.5'>
-						<span className='hidden xs:inline'>Reach out</span>
-						<span className='xs:hidden'>Chat</span>
-					</span>
-					<span className='animate-wave text-lg md:text-xl -mt-0.5'>👋</span>
-				</a>
+				<div className='flex items-center gap-2'>
+					<a
+						href='/Peace_Jinadu-Paul_Resume.pdf'
+						target='_blank'
+						rel='noopener noreferrer'
+						aria-label='View resume'
+						className='px-3 md:px-4 py-0.5 md:py-1.5 border border-white/15 text-foreground rounded-full font-bold text-[11px] hover:border-white/50 hover:bg-white/5 transition-all duration-300 active:scale-95 items-center justify-center gap-1.5 hidden sm:flex'>
+						<FiDownload className='w-3.5 h-3.5' />
+						<span className='hidden lg:inline'>Resume</span>
+					</a>
+
+					<a
+						href={CONTACT_HREF}
+						className='px-3 md:px-4 py-0.5 md:py-1.5 bg-foreground outline-0 border-0 text-black rounded-full font-bold transition-all duration-300 hover:bg-gray-200 active:scale-95 items-center justify-center flex gap-1 shadow-background/30 shadow-xs'>
+						<span className='text-[11px] md:text-xs mt-0.5'>
+							<span className='hidden sm:inline'>Reach out</span>
+							<span className='sm:hidden'>Chat</span>
+						</span>
+						<span className='animate-wave text-lg md:text-xl -mt-0.5'>👋</span>
+					</a>
+				</div>
 			</nav>
 		);
 	}
@@ -200,6 +230,16 @@ const Navbar = () => {
 
 				{/* DIVIDER */}
 				<div className='w-px h-6 bg-white/10 mx-1 hidden md:block' />
+
+				{/* RESUME */}
+				<a
+					href='/Peace_Jinadu-Paul_Resume.pdf'
+					target='_blank'
+					rel='noopener noreferrer'
+					className='px-4 py-1.5 border border-white/15 text-foreground rounded-full font-bold text-xs hover:border-white/50 hover:bg-white/5 transition-all duration-300 active:scale-95 items-center gap-1.5 hidden md:flex'>
+					<FiDownload className='w-3.5 h-3.5' />
+					<span className='hidden lg:inline'>Resume</span>
+				</a>
 
 				{/* CTA */}
 				<a

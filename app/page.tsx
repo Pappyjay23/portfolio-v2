@@ -7,30 +7,56 @@ import Experience from "@/components/experience/Experience";
 import Hero from "@/components/home/Hero";
 import Projects from "@/components/projects/Projects";
 import Stack from "@/components/stack/Stack";
-import { globalState } from "@/lib/utils";
-import { useState } from "react";
+import {
+	hasSeenIntro,
+	markIntroSeen,
+	subscribeToIntro,
+} from "@/lib/utils";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
+
+const getServerIntroSnapshot = () => false;
 
 const Home = () => {
-	const [showContent, setShowContent] = useState(globalState.hasPlayedIntro);
+	const introDone = useSyncExternalStore(
+		subscribeToIntro,
+		hasSeenIntro,
+		getServerIntroSnapshot,
+	);
 
-	const handleLoadComplete = () => {
-		globalState.hasPlayedIntro = true;
-		setShowContent(true);
-	};
+	useEffect(() => {
+		if (!introDone) {
+			document.documentElement.classList.add("intro-locked");
+			document.body.classList.add("intro-locked");
+			return () => {
+				document.documentElement.classList.remove("intro-locked");
+				document.body.classList.remove("intro-locked");
+			};
+		}
+
+		document.documentElement.classList.remove("intro-locked");
+		document.body.classList.remove("intro-locked");
+		window.dispatchEvent(new Event("introComplete"));
+		const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+
+		return () => cancelAnimationFrame(raf);
+	}, [introDone]);
+
+	const handleLoadComplete = useCallback(() => {
+		markIntroSeen();
+	}, []);
 
 	return (
 		<>
-			{!showContent && <Loader onLoadComplete={handleLoadComplete} />}
-			{showContent && (
-				<main className='min-h-svh relative'>
-					<Hero />
-					<Projects />
-					<About />
-					<Stack />
-					<Experience />
-					<ContactFooter />
-				</main>
-			)}
+			<main className='min-h-svh relative'>
+				<Hero introReady={introDone} />
+				<Projects />
+				<About />
+				<Stack />
+				<Experience />
+				<ContactFooter />
+			</main>
+			{!introDone && <Loader onLoadComplete={handleLoadComplete} />}
 		</>
 	);
 };

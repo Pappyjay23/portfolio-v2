@@ -31,157 +31,304 @@ import { VscDebugAlt } from "react-icons/vsc";
 export const CONTACT_EMAIL = "pjinadu02@gmail.com";
 
 export const MAILTO_CONFIG = {
-	subject: encodeURIComponent("Project Collaboration"),
+	subject: encodeURIComponent("Senior Software Engineering Opportunity"),
 	body: encodeURIComponent(
-		"Hi Peace,\n\nI came across your portfolio and was impressed by your work. I’d love to talk about a potential project or collaboration.\n\nBest regards,",
+		"Hi Peace,\n\nI came across your portfolio and would love to connect about a potential role on our team.\n\nBest regards,",
 	),
 };
 
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}?subject=${MAILTO_CONFIG.subject}&body=${MAILTO_CONFIG.body}`;
 
-export const PROJECTS = [
+export interface ProjectScreenshot {
+	src: string;
+	alt: string;
+	caption: string;
+}
+
+export interface Project {
+	title: string;
+	slug: string;
+	description: string;
+	category: string;
+	scope: string;
+	year: string;
+	role: string;
+	featured: boolean;
+	image: string;
+	imageAlt: string;
+	tech: string[];
+	link: string;
+	repo: string;
+	details: {
+		summary: string;
+		highlights: string[];
+		whatWasBuilt: string;
+		theApproach: string;
+		theResult: string;
+	};
+	screenshots: ProjectScreenshot[];
+}
+
+export const PROJECTS: Project[] = [
 	{
-		title: "OrbitDesk",
-		slug: "orbitdesk",
+		title: "Vespera",
+		slug: "vespera",
 		description:
-			"A centralized work command center designed for seamless cross-border team collaboration.",
-		category: "Productivity",
-		image: "/orbitdesk.jpg",
-		tech: ["React.js", "TypeScript", "Supabase", "PWA", "Tailwind Css"],
-		link: "https://orbit-desk-vp.vercel.app",
-		repo: "https://github.com/Pappyjay23/OrbitDesk",
+			"An editorial single-page fragrance experience — cinematic entry, pinned scroll storytelling, and accessible, reduced-motion-first motion design.",
+		category: "Creative Frontend",
+		scope: "Frontend · Motion & Accessibility · Concept",
+		year: "2026",
+		role: "Solo build — design & engineering",
+		featured: true,
+		image: "/projects/vespera-cover.png",
+		imageAlt:
+			"Vespera landing page showing the VESPERA No. 01 fragrance bottle, editorial typography and amber accents",
+		tech: [
+			"Next.js 16",
+			"React 19",
+			"TypeScript",
+			"Tailwind CSS v4",
+			"GSAP",
+			"Lenis",
+			"Sonner",
+		],
+		link: "https://vespera-vp.vercel.app",
+		repo: "https://github.com/Pappyjay23/vespera",
 		details: {
 			summary:
-				"OrbitDesk was engineered as a specialized command center for the modern global professional. In an era of decentralized work, managing international projects often involves friction—specifically around time-zone synchronization and financial tracking. This platform solves that by unifying workflow management with a real-time financial suite, providing a single source of truth for cross-border operations.",
+				"Vespera is a concept editorial single-page experience for a fictional fragrance house, built as a frontend and motion showcase. There is no cart, checkout or backend — every interaction is engineered around cinematic storytelling, accessibility and frontend performance.",
+			highlights: [
+				"Cinematic entry film with a pre-paint boot script, session-aware replay/skip and reduced-motion bypass",
+				"Pinned GSAP scroll chapters that degrade gracefully to stacked layouts and native scroll on touch, small screens and reduced motion",
+				"Accessible interactions: keyboard-operable Pulse Point Map with roving tabindex, 44px hit areas, focus-trapped mobile index and inert page background",
+				"Lighthouse 100 for Accessibility, Best Practices and SEO; verified across 1440, 1024, 390 and 375 widths with zero console errors",
+			],
 			whatWasBuilt:
-				"I developed a high-performance dashboard featuring real-time data synchronization and an active notification engine. Key implementations include custom hooks for live currency exchange rates, a robust project tracking system powered by Supabase, and an automated push notification system. This system utilizes Service Workers and Supabase Edge Functions to alert users of approaching deadlines, even when the application is not actively open.",
+				"Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, GSAP and Lenis, Vespera moves from a three-shot cinematic entry into the fragrance hero, then through The Scents, The Making and How to Wear chapters. Each chapter has its own interaction model — from scrubbed, reversible ScrollTrigger timelines to a tabbed pulse-point map — plus a static or native-scroll alternative. A Canvas 2D smoke layer and desktop-only custom cursor add atmosphere without compromising usability.",
 			theApproach:
-				"My engineering philosophy for OrbitDesk centered on resilience and proactive utility. Beyond the PWA architecture for offline access, I implemented a custom notification pipeline that bridges the gap between the server and the browser's Push API. By offloading deadline monitoring to Supabase's real-time listeners and managing the event lifecycle through a dedicated Service Worker, I ensured the platform acts as a reliable assistant rather than a passive tool.",
+				"Motion is treated as part of the design system: animations touch only transform and opacity, SplitText/ScrollTrigger instances are reverted with useGSAP, and offscreen or hidden loops pause. Rich pinned timelines run only on fine-pointer desktop (≥1280×760); touch, smaller viewports and prefers-reduced-motion receive stacked layouts and static alternatives. Accessibility is built in, not bolted on — the mobile index traps focus and sets the page inert, the Pulse Point Map is a real tab interface with arrow/Home/End keys, and navigating through pinned sections moves focus to the destination heading.",
 			theResult:
-				"The final product is a polished, proactive digital workspace that bridges the gap between traditional project management and global finance. By successfully merging a high-fidelity 'mobile-first' aesthetic with advanced technical features like background task notifications, OrbitDesk delivers a seamless, native-app experience that drives user accountability and operational efficiency.",
+				"A production-quality concept that shows senior front-end craft across narrative motion, accessibility and measured performance in one shipped page. Verified with lint, TypeScript and production builds, browser checks at desktop and mobile widths with no console errors, horizontal overflow or layout shift, and Lighthouse scores of 100 for Accessibility, Best Practices and SEO.",
 		},
+		screenshots: [
+			{
+				src: "/projects/vespera/how-to-wear.png",
+				alt: "Vespera How to Wear section with an editorial portrait and labelled pulse-point hotspots",
+				caption: "How to Wear — keyboard-accessible pulse-point map",
+			},
+			{
+				src: "/projects/vespera/signoff.png",
+				alt: "Vespera closing sign-off with chapter index, mono spec ledger and oversized italic wordmark",
+				caption: "Closing sign-off and chapter index",
+			},
+			{
+				src: "/projects/vespera/making.png",
+				alt: "Vespera The Making chapter showing an ingredient card preview above the fragrance bottle",
+				caption: "The Making — pinned scroll storytelling",
+			},
+		],
 	},
 	{
 		title: "ThreadX",
 		slug: "threadx",
 		description:
-			"A real-time full-stack messaging platform featuring multi-room group architectures, live states, and advanced edge security.",
-		category: "Communication",
-		image: "/threadx.jpg",
+			"A real-time full-stack messaging platform with multi-room group chat, optimistic UI, live typing indicators and edge-level security.",
+		category: "Real-Time Messaging",
+		scope: "Full-stack · Real-time",
+		year: "2026",
+		role: "Solo build — full-stack engineering",
+		featured: true,
+		image: "/projects/threadx-cover.png",
+		imageAlt:
+			"ThreadX chat workspace showing a conversation thread, new-message divider and message composer",
 		tech: [
-			"React.js",
-			"Node.js",
-			"Express",
+			"React 19",
+			"TypeScript",
+			"Express 5",
 			"Socket.IO",
 			"MongoDB",
-			"TypeScript",
+			"Arcjet",
 			"Tailwind CSS",
 		],
 		link: "https://threadx-vp.vercel.app",
 		repo: "https://github.com/Pappyjay23/threadx",
 		details: {
 			summary:
-				"Threadx was engineered to address the complexities of real-time state synchronization, low-latency communication, and advanced application security in a full-stack environment. Built on the bleeding edge of the ecosystem using React 19 and Express 5, the platform transitions away from traditional pull-based architectures into an event-driven model that processes messaging, group state transitions, and typing metadata concurrently without introducing client-side performance degradation.",
+				"ThreadX is a full-stack real-time messaging platform built around event-driven state synchronization. It supports direct messages, multi-room group chats with admin controls, nested replies, image sharing and live typing indicators — with an optimistic UI that stays instant while Socket.IO events and MongoDB persistence run in the background.",
+			highlights: [
+				"Real-time chat with Socket.IO: rooms, admin controls, replies, image sharing, typing indicators and unread-message dividers",
+				"Optimistic UI updates instantly while socket events broadcast and MongoDB persists asynchronously",
+				"JWT authentication with Google OAuth, plus Arcjet edge security for rate limiting, bot protection and request validation",
+				"End-to-end TypeScript across a React 19 PWA frontend and Express 5 API, validated with Zod and managed with Zustand",
+			],
 			whatWasBuilt:
-				"I architected an event-driven ecosystem featuring a dedicated Socket.io layer for real-time bi-directional communication, complete with multi-room group management and granular administrative controls. The system features a custom optimistic UI strategy to guarantee instant visual feedback on message dispatches, dual-layer authentication merging JWT mechanisms with Google OAuth, and an edge-security infrastructure powered by Arcjet to enforce robust rate-limiting, bot protection, and request validation.",
+				"I architected an event-driven messaging stack: a React 19 + TypeScript frontend, an Express 5 API, a Socket.IO real-time layer and MongoDB persistence. The app includes multi-room group management with granular admin controls, direct messages, nested replies, image uploads via Cloudinary, optimistic message dispatch, and live typing/presence metadata. A PWA shell keeps the experience installable and responsive on mobile.",
 			theApproach:
-				"My engineering philosophy centered on low-latency state consistency and modern defensive design. By pairing React 19's asynchronous capabilities with Express 5's upgraded router, I streamlined asynchronous middleware execution on the backend. Real-time updates were decoupled from primary database writes; the UI updates instantly while the Socket layer broadcasts events asynchronously, and the backend handles non-blocking persistence to MongoDB, ensuring fluid, uninterrupted user interactions.",
+				"The core engineering focus was low-latency state consistency and defensive design. Real-time updates are decoupled from primary database writes: the UI updates immediately, the socket layer broadcasts events asynchronously, and MongoDB persistence runs without blocking user interactions. Authentication is dual-layer (JWT + Google OAuth), and Arcjet guards the API with rate limiting, bot protection and request validation, while Zod validates inputs at the boundaries.",
 			theResult:
-				"The final product is a highly secure, responsive communication engine that demonstrates complete full-stack architectural mastery. By implementing production-grade components like live typing indicators, nested message replies, and defensive edge guards via Arcjet, Threadx stands as a powerful testament to my capability to architect, secure, and maintain complex real-time applications that remain fast and resilient under high load.",
+				"A secure, responsive communication platform that demonstrates end-to-end ownership: API design, WebSocket architecture, database persistence, authentication, security and a polished real-time UI. The codebase is written in TypeScript across the stack and structured for maintainability.",
 		},
+		screenshots: [
+			{
+				src: "/projects/threadx/landing.png",
+				alt: "ThreadX landing page with the message workspace for structured conversation and call-to-action buttons",
+				caption: "Marketing landing page with product overview",
+			},
+			{
+				src: "/projects/threadx/auth.png",
+				alt: "ThreadX sign-in screen offering Google OAuth and email/password authentication",
+				caption: "Secure sign-in with email/password and Google OAuth",
+			},
+		],
+	},
+	{
+		title: "OrbitDesk",
+		slug: "orbitdesk",
+		description:
+			"A PWA work command center for global teams — world clocks, live currency and crypto tracking, expense insights and task management in one dashboard.",
+		category: "Productivity PWA",
+		scope: "Full-stack · Product & PWA",
+		year: "2026",
+		role: "Solo build — product & engineering",
+		featured: true,
+		image: "/projects/orbitdesk-cover.png",
+		imageAlt:
+			"OrbitDesk dashboard with world clocks, live currency exchange, monthly balance and task list",
+		tech: ["React.js", "TypeScript", "Supabase", "PWA", "Tailwind CSS"],
+		link: "https://orbit-desk-vp.vercel.app",
+		repo: "https://github.com/Pappyjay23/OrbitDesk",
+		details: {
+			summary:
+				"OrbitDesk is a specialized work command center for global professionals — unifying time-zone tracking, live fiat and crypto currency tools, expense tracking and task management in a single dashboard. It was built as an installable PWA that keeps working with offline access and proactive deadline notifications.",
+			highlights: [
+				"Unified global workspace: world clocks, fiat and crypto exchange with historical charts, monthly income/expense totals and task management",
+				"Installable PWA with Service Workers and offline access",
+				"Automated deadline push notifications powered by Supabase real-time listeners and Edge Functions",
+				"Supabase-backed data layer with real-time sync and secure authentication",
+			],
+			whatWasBuilt:
+				"I built a high-performance dashboard featuring real-time data synchronization and an active notification engine. Key implementations include custom hooks for live currency and crypto exchange rates, a finance tracker with income/expense summaries, a task manager with categories and priorities, and an automated push-notification pipeline. Service Workers and Supabase Edge Functions deliver deadline alerts even when the app isn't open, and the PWA shell supports offline access.",
+			theApproach:
+				"Engineering decisions centered on resilience and proactive utility. Beyond the PWA architecture for offline access, I implemented a custom notification pipeline that bridges Supabase real-time listeners with the browser Push API. Deadline monitoring is offloaded to Supabase and handled through a dedicated Service Worker event lifecycle, so the platform acts as a reliable assistant rather than a passive tool.",
+			theResult:
+				"A polished, installable workspace that bridges traditional project management and global finance. OrbitDesk combines a clear, information-dense UI with production-minded features — background notifications, offline support and real-time data — to keep distributed users accountable and productive.",
+		},
+		screenshots: [
+			{
+				src: "/projects/orbitdesk/currencies.png",
+				alt: "OrbitDesk Global Currencies page showing fiat exchange rates and live Bitcoin price chart",
+				caption: "Global Currencies — live fiat and crypto markets",
+			},
+			{
+				src: "/projects/orbitdesk/world-clock.png",
+				alt: "OrbitDesk World Clock page showing Lagos, New York, London and Accra time zones",
+				caption: "World Clock — multi-time-zone workspace",
+			},
+		],
 	},
 	{
 		title: "Cinera",
 		slug: "cinera",
 		description:
-			"A motion-centric cinema platform delivering a high-fidelity movie discovery experience.",
+			"A motion-led movie discovery PWA with a cinematic hero engine, debounced search, infinite scroll and persistent watchlists.",
 		category: "Media Discovery",
-		image: "/cinera.jpg",
-		backupImage: "/cinera-backup.jpg",
+		scope: "Frontend · Data & Motion",
+		year: "2026",
+		role: "Solo build — design & engineering",
+		featured: false,
+		image: "/projects/cinera-cover.png",
+		imageAlt:
+			"Cinera Explore screen showing trending movies on desktop with the mobile movie detail screen alongside",
 		tech: [
 			"React.js",
-			"GSAP",
 			"TanStack Query",
 			"Supabase",
-			"Axios",
+			"GSAP",
 			"PWA",
-			"Tailwind Css",
+			"Tailwind CSS",
 		],
 		link: "https://cinera-vp.vercel.app",
 		repo: "https://github.com/Pappyjay23/Cinera",
 		details: {
 			summary:
-				"Cinera was conceived as a high-fidelity media discovery engine designed to eliminate the 'interface friction' found in traditional streaming platforms. By prioritizing visual storytelling, the platform transforms the simple act of movie discovery into an immersive cinematic experience, bridging the gap between massive external metadata libraries and a curated, user-centric interface.",
+				"Cinera is a high-fidelity movie discovery PWA designed to remove the friction of browsing large media libraries. It pairs a cinematic hero engine with debounced search, infinite scroll and Supabase-backed watchlists, turning movie discovery into a fluid, immersive experience.",
+			highlights: [
+				"Cinematic hero engine with parallel backdrop/preview pre-loading and binary loading states that prevent progressive-loading stutter",
+				"Debounced search plus Intersection Observer infinite scroll for responsive browsing of large catalogues",
+				"Supabase-backed bookmarks using a composite key design to keep watchlist data consistent",
+				"TanStack Query server-state caching and GSAP motion layered into an installable PWA",
+			],
 			whatWasBuilt:
-				"I engineered a 'Cinematic Hero Engine' that utilizes parallel pre-loading of backdrop and preview assets to eliminate progressive loading artifacts. The core features include a global search system with debounced queries, an infinite scroll architecture built on the Intersection Observer API, and a robust bookmarking system using a composite key architecture in Supabase to maintain strict data integrity.",
+				"I engineered the discovery experience end to end: a cinematic hero with preloaded backdrop and preview assets, a global debounced search, infinite scroll built on Intersection Observer, and a bookmarking system backed by Supabase using composite keys for data integrity. TanStack Query handles server-state caching and request deduplication, while GSAP drives the motion layer.",
 			theApproach:
-				"My architectural approach focused on intelligent state management and fluid motion. I leveraged TanStack Query for sophisticated server-state caching and GSAP for a high-performance animation layer. To ensure a premium feel, I implemented 'binary' loading states—where assets only appear once fully decoded—preventing the visual stutter often seen in media-heavy web applications.",
+				"The architecture focused on intelligent state management and fluid motion. TanStack Query centralises server-state caching and error/loading states, while GSAP handles transitions without blocking interaction. Binary loading states — where media appears only once fully decoded — prevent the visual stutter common in media-heavy apps, and the PWA setup keeps the experience app-like across devices.",
 			theResult:
-				"The result is a Progressive Web App that mirrors the performance and aesthetic depth of a native OS application. Cinera successfully demonstrates how a scalable frontend architecture can handle high-density media environments while maintaining a polished, aesthetic integrity that keeps the user focused on discovery rather than the technology behind it.",
+				"A Progressive Web App that mirrors the performance and aesthetic depth of a native app while handling high-density media. Cinera shows how scalable frontend architecture and deliberate motion can make content discovery feel effortless.",
 		},
-	},
-	{
-		title: "DevHire",
-		slug: "devhire",
-		description:
-			"Strategic hiring marketplace connecting top-tier tech talent with global opportunities.",
-		category: "Hiring Platform",
-		image: "/devhire.jpg",
-		tech: ["Vue.js", "Pinia", "Firebase", "Axios", "Tailwind Css"],
-		link: "https://dev-hire-vp.vercel.app",
-		repo: "https://github.com/Pappyjay23/DevHire",
-		details: {
-			summary:
-				"DevHire was engineered as a dual-sided marketplace designed to streamline the tech recruitment lifecycle. Recognizing the fragmentation in the job market, I built this platform to act as a bridge between high-tier developers and forward-thinking employers. The challenge was to create a unified interface that accommodates two distinct user journeys: talent acquisition for employers and career discovery for engineers.",
-			whatWasBuilt:
-				"I developed a robust hiring ecosystem featuring a multi-role authentication system. The application performs sophisticated data aggregation, merging real-time job listings from an external recruitment API with proprietary postings stored in a Firebase back-end. Key features include a dynamic job posting engine for employers, developer profile management, and a centralized dashboard for tracking applications.",
-			theApproach:
-				"My approach centered on creating a modular, scalable architecture using Vue 3 and Pinia. To handle the complexity of dual user roles, I implemented conditional rendering logic and secure route guards to ensure a tailored experience for both developers and recruiters. I utilized Axios for high-performance API integration and focused on a data-dense yet intuitive UI that enables quick scanning of job requirements and candidate skills.",
-			theResult:
-				"The final product is a comprehensive hiring platform that successfully manages complex data flows and user permissions. DevHire demonstrates my ability to architect professional-grade applications that solve real-world business needs. By combining a keen eye for aesthetics with functional depth, I delivered a marketplace that feels as premium as the talent it aims to connect.",
-		},
+		screenshots: [
+			{
+				src: "/projects/cinera/movie-detail.png",
+				alt: "Cinera movie detail screen for Spider-Man: Brand New Day with poster, overview, cast and watch options",
+				caption: "Movie detail — overview, cast, genres and watch providers",
+			},
+			{
+				src: "/projects/cinera/watchlist.png",
+				alt: "Cinera personal watchlist showing a grid of saved movies and filters",
+				caption: "Watchlist — persistent Supabase-backed bookmarks",
+			},
+			{
+				src: "/projects/cinera/hero.png",
+				alt: "Cinera cinematic hero screen for Ray Gunn with genre tags, play trailer and more info actions",
+				caption: "Cinematic hero — preloaded backdrop and motion layer",
+			},
+		],
 	},
 	{
 		title: "Halo",
 		slug: "halo",
 		description:
-			"Immersive 3D audio-visual landing experience pushing the boundaries of web interactivity.",
+			"An immersive 3D product experience for a premium headphone brand — scroll-driven scenes, interactive color variants and spatial motion.",
 		category: "Immersive Experience",
-		image: "/halo.jpg",
-		tech: ["Next.js", "Three.js", "GSAP", "TypeScript", "Tailwind Css"],
+		scope: "Frontend · 3D & Motion",
+		year: "2025",
+		role: "Solo build — design & engineering",
+		featured: false,
+		image: "/projects/halo-cover.png",
+		imageAlt:
+			"Halo 3D hero experience with neon rings, floating headphones and immersive sound typography",
+		tech: [
+			"Next.js",
+			"Three.js",
+			"React Three Fiber",
+			"GSAP",
+			"TypeScript",
+			"Tailwind CSS",
+		],
 		link: "https://halo-vp.vercel.app",
 		repo: "https://github.com/Pappyjay23/Halo",
 		details: {
 			summary:
-				"Halo is an immersive digital odyssey designed for a fictional premium audio brand. The project served as a technical rigorous exercise in high-end brand storytelling, moving away from traditional static grids toward a fluid, scrolling narrative. Every aspect of the user journey—from the custom typography to the 3D asset integration—was meticulously planned to simulate a real-world high-budget client commission.",
+				"Halo is an immersive 3D brand experience for a fictional premium audio company. Built as a high-end scroll narrative, it synchronises a Three.js scene with GSAP-driven scroll triggers, interactive color variants and motion-led product storytelling.",
+			highlights: [
+				"Scroll-driven 3D narrative synchronising Three.js / React Three Fiber scenes with GSAP ScrollTrigger",
+				"Interactive product controls for exploring color variants and feature details",
+				"Performance-aware asset loading and frame-rate monitoring for heavy 3D scenes across device tiers",
+				"Responsive Next.js architecture that keeps 3D components decoupled from UI layers",
+			],
 			whatWasBuilt:
-				"I developed a custom rendering pipeline that synchronizes a Three.js 3D environment with GSAP-driven scroll triggers. The experience features 3D model manipulation, custom shaders, and a responsive navigation system built on Next.js. To ensure an 'always-smooth' experience, I implemented optimized asset loading and frame-rate monitoring to handle the intensive 3D computations across various device tiers.",
+				"I developed a custom rendering pipeline that synchronises a Three.js 3D environment with GSAP scroll triggers. The experience includes interactive 3D model presentation, a color-variant switcher, custom shaders and a responsive Next.js shell. Asset loading is optimised and frame-rate monitoring helps manage the intensive 3D computations across devices.",
 			theApproach:
-				"My engineering philosophy focused on the marriage of structural reliability and visual experimentation. I utilized Next.js for its robust routing and SEO capabilities, while layering a sophisticated animation controller on top to handle the 'scrollytelling' logic. The architecture was designed to be modular, allowing the 3D components to stay decoupled from the UI layer to maintain high performance and code maintainability.",
+				"The project focused on pairing structural reliability with visual experimentation. Next.js provides routing, SEO and a modular shell while a dedicated animation controller manages scroll-driven scenes. Three.js components stay decoupled from the UI layer so the experience remains maintainable and performance can be tuned independently.",
 			theResult:
-				"The final product is a buttery-smooth, interactive showcase that proves ambitious 3D web design is viable without sacrificing performance. Halo successfully delivered a high-fidelity visual experience, ultimately demonstrating my ability to bridge the gap between technical front-end engineering and meticulous UX/UI design.",
+				"A buttery-smooth interactive showcase that proves ambitious 3D web design can stay performant and responsive. Halo demonstrates the ability to bridge front-end engineering with motion and UX craft in a cohesive product story.",
 		},
-	},
-	{
-		title: "ArtSphere",
-		slug: "artsphere",
-		description:
-			"A refined digital gallery focusing on visual storytelling and high-quality image discovery.",
-		category: "Visual Curation",
-		image: "/artsphere.jpg",
-		tech: ["Vue.js", "Pinia", "Firebase", "Tailwind Css"],
-		link: "https://art-sphere-gallery.vercel.app",
-		repo: "https://github.com/Pappyjay23/ArtSphere",
-		details: {
-			summary:
-				"ArtSphere was designed as a collaborative ecosystem for visual curators and digital artists. The primary objective was to create a frictionless 'discovery loop' where high-resolution imagery could be explored and shared without the typical performance bottlenecks associated with media-heavy galleries. It serves as a minimalist canvas that prioritizes content over interface noise.",
-			whatWasBuilt:
-				"I architected a collaborative image curation platform utilizing Vue 3’s Composition API and Firebase for real-time data persistence. A critical component of the build was the integration of Cloudinary for dynamic image transformation and optimization. This allowed for features like responsive image delivery and 'lazy-loading' strategies that ensure the UI remains snappy even when rendering hundreds of assets.",
-			theApproach:
-				"My approach centered on modularity and asset performance. By utilizing Pinia for centralized state management, I ensured that user curations and community feeds remained synchronized across the application. I prioritized a 'CSS-first' approach to layout using Tailwind, which kept the bundle size small while providing the flexibility needed to create a high-fidelity, grid-based aesthetic that feels both airy and structured.",
-			theResult:
-				"The final platform is a high-performance visual discovery tool that demonstrates a keen eye for aesthetics and technical efficiency. By offloading image processing to the edge via Cloudinary and maintaining a lean Vue-based architecture, ArtSphere delivers a premium gallery experience that balances high-density visual content with the rapid response times expected of modern web applications.",
-		},
+		screenshots: [
+			{
+				src: "/projects/halo/features.png",
+				alt: "Halo product feature section showing color variant selector and close-up headphone renders",
+				caption: "Interactive product controls and color variants",
+			},
+		],
 	},
 ];
 

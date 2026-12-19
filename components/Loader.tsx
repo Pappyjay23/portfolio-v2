@@ -1,38 +1,94 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { INTRO_DURATION_MS } from "@/lib/utils";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 interface LoaderProps {
 	onLoadComplete: () => void;
 }
 
+const FADE_DURATION_MS = 350;
+
+const loaderTiming = {
+	"--intro-draw": "1500ms",
+	"--intro-stagger": "70ms",
+	"--intro-fill": "550ms",
+	"--intro-fill-delay": "2500ms",
+	"--intro-subtitle": "600ms",
+	"--intro-subtitle-delay": "2000ms",
+	"--intro-fade": `${FADE_DURATION_MS}ms`,
+} as CSSProperties;
+
 const Loader = ({ onLoadComplete }: LoaderProps) => {
-	const [isAnimationComplete, setIsAnimationComplete] = useState(false);
+	const overlayRef = useRef<HTMLDivElement>(null);
+	const completedRef = useRef(false);
+	const onLoadCompleteRef = useRef(onLoadComplete);
 
 	useEffect(() => {
-		const logo = document.querySelectorAll("#signature-name path");
+		onLoadCompleteRef.current = onLoadComplete;
+	}, [onLoadComplete]);
 
-		logo.forEach((path) => {
-			const pathElement = path as SVGPathElement;
+	useEffect(() => {
+		if (completedRef.current) return;
+
+		const overlay = overlayRef.current;
+		if (!overlay) return;
+
+		const finish = () => {
+			if (completedRef.current) return;
+			completedRef.current = true;
+			onLoadCompleteRef.current();
+		};
+
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			finish();
+			return;
+		}
+
+		const logo = overlay.querySelectorAll<SVGPathElement>(
+			"#signature-name path",
+		);
+
+		logo.forEach((pathElement) => {
 			const length = pathElement.getTotalLength();
 			pathElement.style.stroke = "white";
 			pathElement.style.strokeDasharray = length.toString();
 			pathElement.style.strokeDashoffset = length.toString();
 		});
 
-		const timer = setTimeout(() => {
-			setIsAnimationComplete(true);
-			setTimeout(onLoadComplete, 800);
-		}, 6000);
+		// Commit the prepared stroke state before starting the CSS timeline so the
+		// calligraphy always draws from the beginning after hydration.
+		void overlay.offsetWidth;
+		overlay.classList.add("is-playing");
 
-		return () => clearTimeout(timer);
-	}, [onLoadComplete]);
+		const fadeTimer = setTimeout(
+			() => overlay.classList.add("is-exiting"),
+			INTRO_DURATION_MS - FADE_DURATION_MS,
+		);
+		const completeTimer = setTimeout(finish, INTRO_DURATION_MS);
+
+		const skipEvents = ["pointerdown", "keydown", "wheel", "touchmove"] as const;
+		const handleSkip = () => finish();
+
+		skipEvents.forEach((eventName) =>
+			window.addEventListener(eventName, handleSkip, { passive: true }),
+		);
+
+		return () => {
+			clearTimeout(fadeTimer);
+			clearTimeout(completeTimer);
+			overlay.classList.remove("is-playing", "is-exiting");
+			skipEvents.forEach((eventName) =>
+				window.removeEventListener(eventName, handleSkip),
+			);
+		};
+	}, []);
 
 	return (
 		<div
-			className={`fixed inset-0 flex flex-col justify-center items-center h-svh bg-background z-70 transition-opacity duration-700 ${
-				isAnimationComplete ? "opacity-0 pointer-events-none" : "opacity-100"
-			}`}>
+			ref={overlayRef}
+			style={loaderTiming}
+			className='loader-overlay fixed inset-0 flex flex-col justify-center items-center h-svh bg-background z-70'>
 			{" "}
 			<svg
 				className='scale-[0.5] md:scale-[0.8]'
