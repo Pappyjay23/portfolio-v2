@@ -38,7 +38,10 @@ export default function SmoothScrollProvider({
 			smoothTouch: isTouch ? 1.2 : 0.6,
 			speed: isTouch ? 0.9 : 1,
 			effects: true,
-			ignoreMobileResize: true,
+			// Mobile browser chrome changes the viewport height while scrolling.
+			// ScrollTrigger ignores those resizes by default on touch devices, which
+			// leaves ScrollSmoother's scroll mapping stale and can hide the page bottom.
+			ignoreMobileResize: false,
 			normalizeScroll: false,
 		});
 
@@ -47,20 +50,51 @@ export default function SmoothScrollProvider({
 		};
 	}, []);
 
+	// Fallback for mobile browsers that update the visual viewport independently
+	// of the window resize event (e.g. iOS Safari toolbar changes).
+	useEffect(() => {
+		let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+
+		const handleViewportResize = () => {
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(() => {
+				ScrollTrigger.refresh();
+			}, 150);
+		};
+
+		window.visualViewport?.addEventListener("resize", handleViewportResize);
+
+		return () => {
+			clearTimeout(resizeTimer);
+			window.visualViewport?.removeEventListener(
+				"resize",
+				handleViewportResize,
+			);
+		};
+	}, []);
+
 	// Handle Route Changes
 	useEffect(() => {
 		const smoother = ScrollSmoother.get();
-		if (smoother) {
-			smoother.paused(true);
-			smoother.scrollTop(0);
-			smoother.paused(false);
+		if (!smoother) return;
 
-			const timer = setTimeout(() => {
-				ScrollTrigger.refresh();
-			}, 500); // Increased slightly for mobile hydration stability
+		smoother.paused(true);
+		smoother.scrollTop(0);
+		smoother.paused(false);
+		window.scrollTo(0, 0);
 
-			return () => clearTimeout(timer);
-		}
+		const rafId = requestAnimationFrame(() => {
+			ScrollTrigger.refresh();
+		});
+
+		const timer = setTimeout(() => {
+			ScrollTrigger.refresh();
+		}, 500);
+
+		return () => {
+			cancelAnimationFrame(rafId);
+			clearTimeout(timer);
+		};
 	}, [pathname]);
 
 	return (
