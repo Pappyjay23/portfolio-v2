@@ -22,6 +22,7 @@ import {
 	SiSupabase,
 	SiTailwindcss,
 	SiTestinglibrary,
+	SiThreedotjs,
 	SiTypescript,
 	SiVuedotjs,
 } from "react-icons/si";
@@ -182,51 +183,6 @@ export const PROJECTS: Project[] = [
 		],
 	},
 	{
-		title: "OrbitDesk",
-		slug: "orbitdesk",
-		description:
-			"A PWA work command center for global teams — world clocks, live currency and crypto tracking, expense insights and task management in one dashboard.",
-		category: "Productivity PWA",
-		scope: "Full-stack · Product & PWA",
-		year: "2026",
-		role: "Solo build — product & engineering",
-		featured: true,
-		image: "/projects/orbitdesk-cover.png",
-		imageAlt:
-			"OrbitDesk dashboard with world clocks, live currency exchange, monthly balance and task list",
-		tech: ["React.js", "TypeScript", "Supabase", "PWA", "Tailwind CSS"],
-		link: "https://orbit-desk-vp.vercel.app",
-		repo: "https://github.com/Pappyjay23/OrbitDesk",
-		details: {
-			summary:
-				"OrbitDesk is a specialized work command center for global professionals — unifying time-zone tracking, live fiat and crypto currency tools, expense tracking and task management in a single dashboard. It was built as an installable PWA that keeps working with offline access and proactive deadline notifications.",
-			highlights: [
-				"Unified global workspace: world clocks, fiat and crypto exchange with historical charts, monthly income/expense totals and task management",
-				"Installable PWA with Service Workers and offline access",
-				"Automated deadline push notifications powered by Supabase real-time listeners and Edge Functions",
-				"Supabase-backed data layer with real-time sync and secure authentication",
-			],
-			whatWasBuilt:
-				"I built a high-performance dashboard featuring real-time data synchronization and an active notification engine. Key implementations include custom hooks for live currency and crypto exchange rates, a finance tracker with income/expense summaries, a task manager with categories and priorities, and an automated push-notification pipeline. Service Workers and Supabase Edge Functions deliver deadline alerts even when the app isn't open, and the PWA shell supports offline access.",
-			theApproach:
-				"Engineering decisions centered on resilience and proactive utility. Beyond the PWA architecture for offline access, I implemented a custom notification pipeline that bridges Supabase real-time listeners with the browser Push API. Deadline monitoring is offloaded to Supabase and handled through a dedicated Service Worker event lifecycle, so the platform acts as a reliable assistant rather than a passive tool.",
-			theResult:
-				"A polished, installable workspace that bridges traditional project management and global finance. OrbitDesk combines a clear, information-dense UI with production-minded features — background notifications, offline support and real-time data — to keep distributed users accountable and productive.",
-		},
-		screenshots: [
-			{
-				src: "/projects/orbitdesk/currencies.png",
-				alt: "OrbitDesk Global Currencies page showing fiat exchange rates and live Bitcoin price chart",
-				caption: "Global Currencies — live fiat and crypto markets",
-			},
-			{
-				src: "/projects/orbitdesk/world-clock.png",
-				alt: "OrbitDesk World Clock page showing Lagos, New York, London and Accra time zones",
-				caption: "World Clock — multi-time-zone workspace",
-			},
-		],
-	},
-	{
 		title: "Cinera",
 		slug: "cinera",
 		description:
@@ -235,7 +191,7 @@ export const PROJECTS: Project[] = [
 		scope: "Frontend · Data & Motion",
 		year: "2026",
 		role: "Solo build — design & engineering",
-		featured: false,
+		featured: true,
 		image: "/projects/cinera-cover.png",
 		imageAlt:
 			"Cinera Explore screen showing trending movies on desktop with the mobile movie detail screen alongside",
@@ -287,46 +243,107 @@ export const PROJECTS: Project[] = [
 		title: "Halo",
 		slug: "halo",
 		description:
-			"An immersive 3D product experience for a premium headphone brand — scroll-driven scenes, interactive color variants and spatial motion.",
+			"A cinematic 3D product experience for a fictional headphone brand — a live WebGL hero, exploded specs and a scroll-scrubbed morning-commute story.",
 		category: "Immersive Experience",
-		scope: "Frontend · 3D & Motion",
-		year: "2025",
-		role: "Solo build — design & engineering",
+		scope: "Frontend · 3D, Motion & Storytelling · Concept",
+		year: "2026",
+		role: "Solo build — design, motion & engineering",
 		featured: false,
 		image: "/projects/halo-cover.png",
 		imageAlt:
-			"Halo 3D hero experience with neon rings, floating headphones and immersive sound typography",
+			"Halo hero showing pale-blue over-ear headphones floating above a glowing blue-violet ring",
 		tech: [
-			"Next.js",
+			"Next.js 16",
+			"React 19",
+			"TypeScript",
 			"Three.js",
 			"React Three Fiber",
 			"GSAP",
-			"TypeScript",
-			"Tailwind CSS",
+			"Tailwind CSS v4",
 		],
 		link: "https://halo-vp.vercel.app",
 		repo: "https://github.com/Pappyjay23/Halo",
 		details: {
 			summary:
-				"Halo is an immersive 3D brand experience for a fictional premium audio company. Built as a high-end scroll narrative, it synchronises a Three.js scene with GSAP-driven scroll triggers, interactive color variants and motion-led product storytelling.",
+				"Halo is a fictional over-ear headphone brand brought to life as one rainy morning commute. Part product launch, part short film, the single-page experience moves from a live WebGL hero and exploded specifications plate through a scroll-scrubbed story, five colorways, editorial testimonials and a Quiet Ring footer. It is a concept design-engineering project built the way a real brand launch would be.",
 			highlights: [
-				"Scroll-driven 3D narrative synchronising Three.js / React Three Fiber scenes with GSAP ScrollTrigger",
-				"Interactive product controls for exploring color variants and feature details",
-				"Performance-aware asset loading and frame-rate monitoring for heavy 3D scenes across device tiers",
-				"Responsive Next.js architecture that keeps 3D components decoupled from UI layers",
+				"Live Three.js / React Three Fiber hero with poster-first crossfade, custom entrance veil, skip control and optional ambient sound",
+				"Exploded specifications plate with seven interactive hotspots and an anchored accordion; chapter content enters on a staggered wave and reverses on exit",
+				"One Stop story: five scroll-scrubbed film beats — desktop pinned ScrollTrigger + canvas ring/noise, touch-only compositor sticky track with pre-blurred backdrops, and static reduced-motion storyboard",
+				"Five preloaded colorways with crossfaded palettes, keyboard-accessible editorial testimonials, cursor-driven Quiet Ring footer, custom 404 and refreshed OG/favicon metadata",
 			],
 			whatWasBuilt:
-				"I developed a custom rendering pipeline that synchronises a Three.js 3D environment with GSAP scroll triggers. The experience includes interactive 3D model presentation, a color-variant switcher, custom shaders and a responsive Next.js shell. Asset loading is optimised and frame-rate monitoring helps manage the intensive 3D computations across devices.",
+				"I designed and built the full experience in Next.js 16.5 (App Router), React 19.3, TypeScript 5.9, Tailwind CSS v4.3, GSAP 3.15 (ScrollTrigger, ScrollSmoother, @gsap/react), Three.js 0.182, React Three Fiber 9, Drei 10, Motion and Sonner. It includes a live GLB headphone hero with a studio HDR environment, an exploded spec plate with per-part chapters, the cinematic One Stop sequence, a native free-scroll Products carousel (arrows, mouse drag and touch swipe), an editorial testimonial panel with keyboard tabs, a sound layer (ambient bed + pooled click ticks) and an interactive footer where a cursor 'silence lens' smooths the jagged waveform ring into a luminous halo. A custom 404 with chapter links and a dedicated 1200×630 OG image complete the brand system.",
 			theApproach:
-				"The project focused on pairing structural reliability with visual experimentation. Next.js provides routing, SEO and a modular shell while a dedicated animation controller manages scroll-driven scenes. Three.js components stay decoupled from the UI layer so the experience remains maintainable and performance can be tuned independently.",
+				"Performance and accessibility shaped the architecture. Desktop gets pinned scroll choreography; phones use native sticky positioning, 100dvh fit and pre-blurred backdrops so scrolling stays on the compositor. Colorway images are preloaded and decoded before their section approaches, then crossfaded; idle 3D tilt pauses offscreen. Reduced-motion visitors receive static storyboards, and every interactive element is keyboard-accessible with semantic headings and labelled controls. Playwright and Sharp support verification, capture and image optimization, while a custom Tailwind canonical-class check keeps the styling system consistent.",
 			theResult:
-				"A buttery-smooth interactive showcase that proves ambitious 3D web design can stay performant and responsive. Halo demonstrates the ability to bridge front-end engineering with motion and UX craft in a cohesive product story.",
+				"A complete concept brand experience that plays like a short film: WebGL product hero, interactive specs, scroll-driven narrative, sound, colorways and an interactive footer, all responsive and accessible. Halo shows senior design-engineering across 3D, motion, mobile performance and interface detail. Product imagery and film stills were generated with Google Flow from local references and optimized for the web.",
 		},
 		screenshots: [
 			{
-				src: "/projects/halo/features.png",
-				alt: "Halo product feature section showing color variant selector and close-up headphone renders",
-				caption: "Interactive product controls and color variants",
+				src: "/projects/halo/specs.jpg",
+				alt: "Halo Specifications section showing an exploded headphone plate with numbered interactive hotspots and an open details panel",
+				caption: "Exploded specifications plate with seven interactive hotspots",
+			},
+			{
+				src: "/projects/halo/one-stop.jpg",
+				alt: "Halo One Stop story section showing a cinematic scene with chapter typography",
+				caption: "One Stop — scroll-scrubbed morning-commute story",
+			},
+			{
+				src: "/projects/halo/products.jpg",
+				alt: "Halo Products carousel showing the Cryo, Titanium, Sand, Phantom and Solar headphone colorways",
+				caption: "Products — five colorways with crossfaded palettes",
+			},
+			{
+				src: "/projects/halo/quiet-ring.jpg",
+				alt: "Halo Quiet Ring footer with the jagged waveform ring and cursor silence lens",
+				caption: "Quiet Ring footer — interactive silence lens",
+			},
+		],
+	},
+	{
+		title: "OrbitDesk",
+		slug: "orbitdesk",
+		description:
+			"A PWA work command center for global teams — world clocks, live currency and crypto tracking, expense insights and task management in one dashboard.",
+		category: "Productivity PWA",
+		scope: "Full-stack · Product & PWA",
+		year: "2026",
+		role: "Solo build — product & engineering",
+		featured: false,
+		image: "/projects/orbitdesk-cover.png",
+		imageAlt:
+			"OrbitDesk dashboard with world clocks, live currency exchange, monthly balance and task list",
+		tech: ["React.js", "TypeScript", "Supabase", "PWA", "Tailwind CSS"],
+		link: "https://orbit-desk-vp.vercel.app",
+		repo: "https://github.com/Pappyjay23/OrbitDesk",
+		details: {
+			summary:
+				"OrbitDesk is a specialized work command center for global professionals — unifying time-zone tracking, live fiat and crypto currency tools, expense tracking and task management in a single dashboard. It was built as an installable PWA that keeps working with offline access and proactive deadline notifications.",
+			highlights: [
+				"Unified global workspace: world clocks, fiat and crypto exchange with historical charts, monthly income/expense totals and task management",
+				"Installable PWA with Service Workers and offline access",
+				"Automated deadline push notifications powered by Supabase real-time listeners and Edge Functions",
+				"Supabase-backed data layer with real-time sync and secure authentication",
+			],
+			whatWasBuilt:
+				"I built a high-performance dashboard featuring real-time data synchronization and an active notification engine. Key implementations include custom hooks for live currency and crypto exchange rates, a finance tracker with income/expense summaries, a task manager with categories and priorities, and an automated push-notification pipeline. Service Workers and Supabase Edge Functions deliver deadline alerts even when the app isn't open, and the PWA shell supports offline access.",
+			theApproach:
+				"Engineering decisions centered on resilience and proactive utility. Beyond the PWA architecture for offline access, I implemented a custom notification pipeline that bridges Supabase real-time listeners with the browser Push API. Deadline monitoring is offloaded to Supabase and handled through a dedicated Service Worker event lifecycle, so the platform acts as a reliable assistant rather than a passive tool.",
+			theResult:
+				"A polished, installable workspace that bridges traditional project management and global finance. OrbitDesk combines a clear, information-dense UI with production-minded features — background notifications, offline support and real-time data — to keep distributed users accountable and productive.",
+		},
+		screenshots: [
+			{
+				src: "/projects/orbitdesk/currencies.png",
+				alt: "OrbitDesk Global Currencies page showing fiat exchange rates and live Bitcoin price chart",
+				caption: "Global Currencies — live fiat and crypto markets",
+			},
+			{
+				src: "/projects/orbitdesk/world-clock.png",
+				alt: "OrbitDesk World Clock page showing Lagos, New York, London and Accra time zones",
+				caption: "World Clock — multi-time-zone workspace",
 			},
 		],
 	},
@@ -352,6 +369,7 @@ export const STACK_CATEGORIES = [
 			{ name: "Styled Components", icon: <SiStyledcomponents /> },
 			{ name: "ShadCN", icon: <SiShadcnui /> },
 			{ name: "Framer Motion", icon: <SiFramer /> },
+			{ name: "Three.js", icon: <SiThreedotjs /> },
 			{
 				name: "GSAP",
 				icon: <span className='text-[10px] font-bold'>GSAP</span>,
