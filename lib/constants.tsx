@@ -77,7 +77,7 @@ export const PROJECTS: Project[] = [
 		title: "OrbitDesk",
 		slug: "orbitdesk",
 		description:
-			"A full-stack, offline-first work command center for global teams — DST-aware clocks and meeting planning, timezone-aware tasks with push reminders, multi-currency finance and a one-click live demo.",
+			"A work dashboard for teams across time zones — accurate world clocks, meeting planning, task reminders, multi-currency finance, offline access and a one-click live demo.",
 		category: "Productivity PWA",
 		scope: "Full-stack · Product, Offline & PWA",
 		year: "2026",
@@ -99,19 +99,19 @@ export const PROJECTS: Project[] = [
 		repo: "https://github.com/Pappyjay23/OrbitDesk",
 		details: {
 			summary:
-				"OrbitDesk is a full-stack, offline-first work command center for people working across time zones and currencies. It combines DST-aware world clocks and a meeting planner, timezone-aware tasks with push reminders, a multi-currency finance tracker, live FX and crypto conversion, Focus mode and a command palette in one installable PWA. A one-click demo opens a pre-seeded workspace, so the whole product can be explored without signing up.",
+				"OrbitDesk is a work dashboard for people who work across time zones and currencies. It combines accurate world clocks, a meeting planner that finds shared working hours, task reminders, a multi-currency finance tracker, live exchange and crypto rates, a focus timer with music and a quick keyboard command palette in one installable web app that keeps working offline. A one-click demo opens a ready-made workspace, so the whole product can be explored without signing up.",
 			highlights: [
-				"DST-aware IANA timezone engine built on Intl.DateTimeFormat: half/45-minute offsets, pinned cities capped in UI and by a Postgres trigger, and a 15-minute meeting planner that ranks shared work windows, coverage and pairwise overlaps",
-				"Timezone-aware tasks storing canonical UTC deadlines plus original IANA zones, with a searchable timezone picker, RFC 5545 .ics export and a pg_cron → pg_net → Edge Function → Web Push reminder pipeline",
-				"Offline-first PWA with IndexedDB caches and ordered per-area outboxes, a unified sync-status chip with per-area counts and manual sync, normalized reconnection ordering and Service Worker precache",
-				"Hardened Supabase backend (owner-only RLS, least-privilege SECURITY DEFINER RPCs, Vault-held secrets) plus a one-click seeded demo, dependency-free ZIP export and 112 Vitest + 13 Playwright tests gated in GitHub Actions CI",
+				"Accurate world clocks and a meeting planner that handle daylight saving and unusual offsets, ranking the best shared working hours for the whole team",
+				"Tasks with deadlines in any time zone, calendar (.ics) export and push reminders that arrive even when the app is closed",
+				"Works offline: edits save on the device and sync automatically when the connection returns, with a clear status chip showing what's still pending",
+				"Built for trust: a one-click demo, private user data protected at the database and API levels, and 161 unit + 16 browser tests checked automatically on every change",
 			],
 			whatWasBuilt:
-				"I built OrbitDesk end to end in React 19, TypeScript, Vite 7, Tailwind CSS v4 and Supabase. The frontend includes the IANA timezone engine, 15-minute meeting planner, timezone-aware task manager with .ics export, multi-currency finance ledger with Recharts allocation charts and Monthly insights, live fiat and crypto converters, Focus mode with music controls, a keyboard-navigable Ctrl/⌘+K command palette, notification preferences, light/dark themes and a dependency-free ZIP data export. IndexedDB caches and ordered outboxes back tasks, transactions and cities, while a unified sync chip surfaces pending counts and manual syncing. On the Supabase side, versioned migrations define owner-only RLS policies, least-privilege SECURITY DEFINER RPCs, Auth with email and Google/GitHub OAuth, and a Vault-backed pg_cron → pg_net → Edge Function pipeline that delivers Web Push reminders and retires expired subscriptions.",
+				"OrbitDesk is built with React 19, TypeScript, Vite 7, Tailwind CSS v4 and Supabase. It includes searchable city and time-zone pickers (with support for multiple places that share a zone), a meeting planner, tasks with calendar export, a multi-currency finance tracker with monthly insights, live currency and crypto conversion, a focus timer with music and a keyboard command palette. The app works offline: data is cached on the device, queued edits sync in order when a connection returns, and a status chip shows what is pending. Supabase handles secure sign-in (email, Google and GitHub), stores each user's data behind row-level permissions and runs scheduled push-notification reminders; the converter and finance tracker also share the same cached exchange rates so their numbers always agree, and data can be exported as a ZIP archive or calendar file.",
 			theApproach:
-				"Correctness and resilience drove the architecture. Timezones are pure functions over Intl.DateTimeFormat, deadlines live as due_at timestamptz plus the IANA zone they were set in, and reminder RPCs are idempotent — marking a task sent only when a push actually succeeds. Offline edits queue in per-entity IndexedDB outboxes so later writes wait on earlier failures, and online/offline ordering is normalized per area so cards never reshuffle when connectivity drops. Security is default-deny: owner-only RLS, revoked anon execute on privileged RPCs, pinned search_path and secrets kept in Vault. Zod validates inputs, while 112 Vitest unit tests cover timezone math, overlap ranking, rate conversion, iCalendar export, finance insights, ZIP writing, notification preferences and outbox ordering, backed by a 13-test Playwright smoke suite and CI gates for lint, typecheck, tests and production build.",
+				"Two priorities shaped the architecture: correctness and resilience. Time zones are calculated with the browser's built-in date and time APIs rather than manual offsets, so daylight-saving changes and unusual offsets stay accurate, and reminders are only marked as sent after a push notification succeeds. Offline changes are queued per feature and replayed in order, so tasks, transactions and cities never get lost or reshuffled when the connection drops. Security is locked down by default: users can only read and write their own data, and server secrets stay off the client. The codebase is covered by 161 unit tests and 16 end-to-end browser tests, with lint, type-checking, tests and a production build checked automatically on every change.",
 			theResult:
-				"A production-minded PWA that stays useful across time zones, currencies and flaky connections. OrbitDesk demonstrates end-to-end senior ownership: product scoping and UX systems, frontend architecture, Postgres/RLS security, background Edge Functions, offline sync, automated testing and CI. It is live with a one-click demo workspace so every feature can be tried immediately, and the README documents the architecture, migrations, push scheduler and verification workflow.",
+				"OrbitDesk is a production-minded app that stays useful across time zones, currencies and patchy connections — and it can be tried immediately through a one-click demo. It demonstrates end-to-end ownership: product scoping, interface design, frontend architecture, database security, background jobs, testing and deployment. The README documents the architecture, database migrations and verification steps for anyone who wants the technical deep dive.",
 		},
 		screenshots: [
 			{
@@ -121,18 +121,18 @@ export const PROJECTS: Project[] = [
 			},
 			{
 				src: "/projects/orbitdesk/meeting-planner.jpg",
-				alt: "OrbitDesk Meeting planner showing shared working-hour options across Lagos, London, New York and Tokyo, a coverage timeline and pairwise overlaps",
-				caption: "Meeting planner — shared work windows and pairwise overlaps",
+				alt: "OrbitDesk Meeting planner showing shared working-hour options across Lagos, London, New York and Tokyo, a coverage timeline and a list of overlapping hours for each pair of cities",
+				caption: "Meeting planner — shared work windows and overlaps between cities",
 			},
 			{
 				src: "/projects/orbitdesk/finance.jpg",
-				alt: "OrbitDesk Finance tracker showing December balance and allocation chart, Monthly insights cards and income and expense lists",
-				caption: "Finance — multi-currency ledger and Monthly insights",
+				alt: "OrbitDesk Finance tracker showing December balance and spending breakdown chart, Monthly insights cards and income and expense lists",
+				caption: "Finance — multi-currency tracking and Monthly insights",
 			},
 			{
 				src: "/projects/orbitdesk/sync-status.jpg",
-				alt: "OrbitDesk offline sync status with a 1 pending chip and popover showing task, finance and city outbox counts over the Meeting planner",
-				caption: "Offline-first sync — outbox counts and manual Sync now",
+				alt: "OrbitDesk offline sync status showing a pending-changes chip and a popover listing pending task, finance and city changes over the Meeting planner",
+				caption: "Offline sync — pending changes and manual Sync now",
 			},
 		],
 	},
@@ -140,7 +140,7 @@ export const PROJECTS: Project[] = [
 		title: "ThreadX",
 		slug: "threadx",
 		description:
-			"A real-time full-stack messaging platform with multi-room group chat, optimistic UI, live typing indicators and edge-level security.",
+			"A full-stack chat app for teams — group rooms, direct messages, replies, image sharing, live typing indicators and secure sign-in.",
 		category: "Real-Time Messaging",
 		scope: "Full-stack · Real-time",
 		year: "2026",
@@ -162,19 +162,19 @@ export const PROJECTS: Project[] = [
 		repo: "https://github.com/Pappyjay23/threadx",
 		details: {
 			summary:
-				"ThreadX is a full-stack real-time messaging platform built around event-driven state synchronization. It supports direct messages, multi-room group chats with admin controls, nested replies, image sharing and live typing indicators — with an optimistic UI that stays instant while Socket.IO events and MongoDB persistence run in the background.",
+				"ThreadX is a full-stack messaging app for teams. It supports direct messages, group rooms with admin controls, threaded replies, image sharing and live typing indicators. Messages appear instantly while the app confirms delivery and saves them in the background, so a conversation never feels like it is waiting on the network.",
 			highlights: [
-				"Real-time chat with Socket.IO: rooms, admin controls, replies, image sharing, typing indicators and unread-message dividers",
-				"Optimistic UI updates instantly while socket events broadcast and MongoDB persists asynchronously",
-				"JWT authentication with Google OAuth, plus Arcjet edge security for rate limiting, bot protection and request validation",
-				"End-to-end TypeScript across a React 19 PWA frontend and Express 5 API, validated with Zod and managed with Zustand",
+				"Real-time messaging with group rooms, admin controls, threaded replies, image sharing, typing indicators and unread markers",
+				"Messages appear instantly and stay in sync — the interface updates first while delivery and database saves happen in the background",
+				"Secure sign-in with email/password and Google, plus automatic protection against abuse, spam and bad requests before they reach the API",
+				"One TypeScript codebase from frontend to API, with typed validation, predictable state management and an installable, mobile-friendly app shell",
 			],
 			whatWasBuilt:
-				"I architected an event-driven messaging stack: a React 19 + TypeScript frontend, an Express 5 API, a Socket.IO real-time layer and MongoDB persistence. The app includes multi-room group management with granular admin controls, direct messages, nested replies, image uploads via Cloudinary, optimistic message dispatch, and live typing/presence metadata. A PWA shell keeps the experience installable and responsive on mobile.",
+				"ThreadX is built as a full-stack TypeScript app: a React 19 frontend, an Express 5 API, a Socket.IO real-time layer and MongoDB for storage. It includes group rooms with admin controls, direct messages, nested replies, image uploads through Cloudinary, message sending that feels instant, typing and presence indicators, and an installable web app that works well on mobile. Validation is handled with Zod and client state with Zustand.",
 			theApproach:
-				"The core engineering focus was low-latency state consistency and defensive design. Real-time updates are decoupled from primary database writes: the UI updates immediately, the socket layer broadcasts events asynchronously, and MongoDB persistence runs without blocking user interactions. Authentication is dual-layer (JWT + Google OAuth), and Arcjet guards the API with rate limiting, bot protection and request validation, while Zod validates inputs at the boundaries.",
+				"The main challenge was making chat feel instant without letting the interface drift out of sync with the server. Real-time updates are separated from database writes: a message appears immediately, the real-time layer broadcasts it to other participants, and MongoDB saves it without blocking the sender. Security is layered on top — signed-in session tokens and Google sign-in verify identity, while rate limiting, bot detection and request validation block abuse before it reaches the API. Inputs are validated again at the boundary, so bad data is rejected early.",
 			theResult:
-				"A secure, responsive communication platform that demonstrates end-to-end ownership: API design, WebSocket architecture, database persistence, authentication, security and a polished real-time UI. The codebase is written in TypeScript across the stack and structured for maintainability.",
+				"A fast, secure and responsive chat platform that demonstrates end-to-end ownership of a real-time product — API design, live messaging, database persistence, authentication, abuse protection and a polished interface. The codebase is written in TypeScript across the frontend and backend, making it straightforward to maintain and extend.",
 		},
 		screenshots: [
 			{
@@ -184,8 +184,8 @@ export const PROJECTS: Project[] = [
 			},
 			{
 				src: "/projects/threadx/auth.png",
-				alt: "ThreadX sign-in screen offering Google OAuth and email/password authentication",
-				caption: "Secure sign-in with email/password and Google OAuth",
+				alt: "ThreadX sign-in screen offering Google sign-in and email/password authentication",
+				caption: "Secure sign-in with email/password and Google",
 			},
 		],
 	},
@@ -193,7 +193,7 @@ export const PROJECTS: Project[] = [
 		title: "Vespera",
 		slug: "vespera",
 		description:
-			"An editorial single-page fragrance experience — cinematic entry, pinned scroll storytelling, and accessible, reduced-motion-first motion design.",
+			"A concept fragrance website that tells its story through cinematic, scroll-driven motion — designed to stay accessible and fast on every device.",
 		category: "Creative Frontend",
 		scope: "Frontend · Motion & Accessibility · Concept",
 		year: "2026",
@@ -215,19 +215,19 @@ export const PROJECTS: Project[] = [
 		repo: "https://github.com/Pappyjay23/vespera",
 		details: {
 			summary:
-				"Vespera is a concept editorial single-page experience for a fictional fragrance house, built as a frontend and motion showcase. There is no cart, checkout or backend — every interaction is engineered around cinematic storytelling, accessibility and frontend performance.",
+				"Vespera is a concept single-page website for a fictional fragrance house, created to showcase frontend craft. There is no shop or backend — the focus is on cinematic storytelling, thoughtful accessibility and strong performance. As visitors scroll, the page moves through the fragrance, its ingredients and how to wear it, with interactions designed to work for everyone.",
 			highlights: [
-				"Cinematic entry film with a pre-paint boot script, session-aware replay/skip and reduced-motion bypass",
-				"Pinned GSAP scroll chapters that degrade gracefully to stacked layouts and native scroll on touch, small screens and reduced motion",
-				"Accessible interactions: keyboard-operable Pulse Point Map with roving tabindex, 44px hit areas, focus-trapped mobile index and inert page background",
-				"Lighthouse 100 for Accessibility, Best Practices and SEO; verified across 1440, 1024, 390 and 375 widths with zero console errors",
+				"A cinematic opening sequence that can be skipped, remembers a visitor's session and is bypassed automatically for people who prefer reduced motion",
+				"Scroll-driven chapters that pin the story on desktop and switch to a comfortable stacked layout on touch devices, small screens and reduced-motion settings",
+				"Accessible by design: an interactive pulse-point map you can drive from the keyboard, comfortable tap targets on mobile and a menu that keeps focus contained",
+				"Lighthouse scores of 100 for Accessibility, Best Practices and SEO, verified from 1440px desktop down to 375px mobile with no console errors or layout shift",
 			],
 			whatWasBuilt:
-				"Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, GSAP and Lenis, Vespera moves from a three-shot cinematic entry into the fragrance hero, then through The Scents, The Making and How to Wear chapters. Each chapter has its own interaction model — from scrubbed, reversible ScrollTrigger timelines to a tabbed pulse-point map — plus a static or native-scroll alternative. A Canvas 2D smoke layer and desktop-only custom cursor add atmosphere without compromising usability.",
+				"Vespera is built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, GSAP and Lenis. It opens with a three-shot cinematic sequence, then moves into the fragrance hero and three chapters — The Scents, The Making and How to Wear. Each chapter has its own interaction, from scroll-linked animation to a tabbed pulse-point map, with a simpler static or normal-scroll version where needed. A lightweight canvas smoke effect and a desktop-only custom cursor add atmosphere without getting in the way.",
 			theApproach:
-				"Motion is treated as part of the design system: animations touch only transform and opacity, SplitText/ScrollTrigger instances are reverted with useGSAP, and offscreen or hidden loops pause. Rich pinned timelines run only on fine-pointer desktop (≥1280×760); touch, smaller viewports and prefers-reduced-motion receive stacked layouts and static alternatives. Accessibility is built in, not bolted on — the mobile index traps focus and sets the page inert, the Pulse Point Map is a real tab interface with arrow/Home/End keys, and navigating through pinned sections moves focus to the destination heading.",
+				"Motion is treated as part of the design system rather than added on top. Animations stay smooth by moving only lightweight properties, and they are cleaned up when a section leaves the screen so they do not waste work. The richer pinned sequences only run on larger desktop screens; phones, tablets and visitors who prefer reduced motion get simpler layouts. Accessibility was built in from the start: the mobile menu keeps focus inside it, the pulse-point map works as a real tab interface with arrow keys (plus Home and End), and moving between chapters shifts keyboard focus to the new heading.",
 			theResult:
-				"A production-quality concept that shows senior front-end craft across narrative motion, accessibility and measured performance in one shipped page. Verified with lint, TypeScript and production builds, browser checks at desktop and mobile widths with no console errors, horizontal overflow or layout shift, and Lighthouse scores of 100 for Accessibility, Best Practices and SEO.",
+				"Vespera is a polished concept site that shows senior frontend craft across storytelling, accessibility and performance without sacrificing visual ambition. It was checked with lint, TypeScript and production builds, browser checks from desktop to mobile widths, and Lighthouse scores of 100 for Accessibility, Best Practices and SEO.",
 		},
 		screenshots: [
 			{
@@ -237,13 +237,13 @@ export const PROJECTS: Project[] = [
 			},
 			{
 				src: "/projects/vespera/signoff.png",
-				alt: "Vespera closing sign-off with chapter index, mono spec ledger and oversized italic wordmark",
+				alt: "Vespera closing sign-off with chapter index, compact spec list and oversized italic wordmark",
 				caption: "Closing sign-off and chapter index",
 			},
 			{
 				src: "/projects/vespera/making.png",
 				alt: "Vespera The Making chapter showing an ingredient card preview above the fragrance bottle",
-				caption: "The Making — pinned scroll storytelling",
+				caption: "The Making — scroll-driven storytelling",
 			},
 		],
 	},
@@ -251,7 +251,7 @@ export const PROJECTS: Project[] = [
 		title: "Halo",
 		slug: "halo",
 		description:
-			"A cinematic 3D product experience for a fictional headphone brand — a live WebGL hero, exploded specs and a scroll-scrubbed morning-commute story.",
+			"A concept launch experience for a fictional headphone brand — 3D headphones in the browser, interactive specs and a scroll-driven short film.",
 		category: "Immersive Experience",
 		scope: "Frontend · 3D, Motion & Storytelling · Concept",
 		year: "2026",
@@ -273,35 +273,35 @@ export const PROJECTS: Project[] = [
 		repo: "https://github.com/Pappyjay23/Halo",
 		details: {
 			summary:
-				"Halo is a fictional over-ear headphone brand brought to life as one rainy morning commute. Part product launch, part short film, the single-page experience moves from a live WebGL hero and exploded specifications plate through a scroll-scrubbed story, five colorways, editorial testimonials and a Quiet Ring footer. It is a concept design-engineering project built the way a real brand launch would be.",
+				"Halo is a concept product launch for a fictional over-ear headphone brand, imagined as one rainy morning commute. Part product page and part short film, it takes visitors from a live 3D product hero through an interactive look inside the headphones, a scroll-driven story, five color options, customer-style reviews and a playful interactive footer. It was built the way a real brand launch would be — a complete, polished experience rather than a single landing page.",
 			highlights: [
-				"Live Three.js / React Three Fiber hero with poster-first crossfade, custom entrance veil, skip control and optional ambient sound",
-				"Exploded specifications plate with seven interactive hotspots and an anchored accordion; chapter content enters on a staggered wave and reverses on exit",
-				"One Stop story: five scroll-scrubbed film beats — desktop pinned ScrollTrigger + canvas ring/noise, touch-only compositor sticky track with pre-blurred backdrops, and static reduced-motion storyboard",
-				"Five preloaded colorways with crossfaded palettes, keyboard-accessible editorial testimonials, cursor-driven Quiet Ring footer, custom 404 and refreshed OG/favicon metadata",
+				"A live 3D headphone hero rendered in the browser, with a fast-loading poster fallback, an intro sequence you can skip and optional ambient sound",
+				"An interactive exploded view of the headphones with seven hotspots, plus specification details that open beside the part you select",
+				"A five-scene story that unfolds as you scroll — built to stay smooth on phones and replaced with a static storyboard for visitors who prefer reduced motion",
+				"Five color options with smooth image swaps, keyboard-friendly reviews, a cursor-driven footer effect, and custom 404 and social-sharing artwork",
 			],
 			whatWasBuilt:
-				"I designed and built the full experience in Next.js 16.5 (App Router), React 19.3, TypeScript 5.9, Tailwind CSS v4.3, GSAP 3.15 (ScrollTrigger, ScrollSmoother, @gsap/react), Three.js 0.182, React Three Fiber 9, Drei 10, Motion and Sonner. It includes a live GLB headphone hero with a studio HDR environment, an exploded spec plate with per-part chapters, the cinematic One Stop sequence, a native free-scroll Products carousel (arrows, mouse drag and touch swipe), an editorial testimonial panel with keyboard tabs, a sound layer (ambient bed + pooled click ticks) and an interactive footer where a cursor 'silence lens' smooths the jagged waveform ring into a luminous halo. A custom 404 with chapter links and a dedicated 1200×630 OG image complete the brand system.",
+				"Halo is built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, GSAP, Three.js, React Three Fiber and Drei. The centerpiece is a real-time 3D headphone model in a studio-lit environment. Around it sit an exploded specs view with chapter content, a full-screen scrolling film sequence, a free-scrolling color carousel that works with arrows, mouse drag and touch, review tabs, subtle ambient sound and click effects, and a footer where a cursor 'silence lens' smooths a jagged waveform into a glowing halo. A custom 404 page and share image complete the brand experience.",
 			theApproach:
-				"Performance and accessibility shaped the architecture. Desktop gets pinned scroll choreography; phones use native sticky positioning, 100dvh fit and pre-blurred backdrops so scrolling stays on the compositor. Colorway images are preloaded and decoded before their section approaches, then crossfaded; idle 3D tilt pauses offscreen. Reduced-motion visitors receive static storyboards, and every interactive element is keyboard-accessible with semantic headings and labelled controls. Playwright and Sharp support verification, capture and image optimization, while a custom Tailwind canonical-class check keeps the styling system consistent.",
+				"The experience needed to feel cinematic without punishing slower devices. On desktop, the story is pinned and choreographed with scroll; on phones it switches to the browser's own sticky positioning with pre-softened backdrop images so the page stays responsive. Color images are preloaded and decoded before their section arrives, and off-screen 3D motion pauses. Visitors who prefer reduced motion see a static storyboard, and every interaction is keyboard-accessible with clear labels. Automated browser checks and image optimization (Playwright and Sharp) support verification, capture and performance, while a Tailwind class check keeps styling consistent.",
 			theResult:
-				"A complete concept brand experience that plays like a short film: WebGL product hero, interactive specs, scroll-driven narrative, sound, colorways and an interactive footer, all responsive and accessible. Halo shows senior design-engineering across 3D, motion, mobile performance and interface detail. Product imagery and film stills were generated with Google Flow from local references and optimized for the web.",
+				"A complete concept brand experience that plays like a short film — 3D product hero, interactive specs, a scroll-driven story, sound, color options and a playful footer, all responsive and accessible. Halo demonstrates senior design-engineering across 3D, motion, mobile performance and interface detail. Product visuals and film stills were generated with Google Flow from local references and optimized for the web.",
 		},
 		screenshots: [
 			{
 				src: "/projects/halo/specs.jpg",
 				alt: "Halo Specifications section showing an exploded headphone plate with numbered interactive hotspots and an open details panel",
-				caption: "Exploded specifications plate with seven interactive hotspots",
+				caption: "Interactive exploded view with seven hotspots",
 			},
 			{
 				src: "/projects/halo/one-stop.jpg",
 				alt: "Halo One Stop story section showing a cinematic scene with chapter typography",
-				caption: "One Stop — scroll-scrubbed morning-commute story",
+				caption: "One Stop — scroll-driven morning-commute story",
 			},
 			{
 				src: "/projects/halo/products.jpg",
 				alt: "Halo Products carousel showing the Cryo, Titanium, Sand, Phantom and Solar headphone colorways",
-				caption: "Products — five colorways with crossfaded palettes",
+				caption: "Products — five colorways with smooth image transitions",
 			},
 			{
 				src: "/projects/halo/quiet-ring.jpg",
@@ -314,7 +314,7 @@ export const PROJECTS: Project[] = [
 		title: "Cinera",
 		slug: "cinera",
 		description:
-			"A motion-led movie discovery PWA with a cinematic hero engine, debounced search, infinite scroll and persistent watchlists.",
+			"A movie discovery app with a cinematic feel — fast search, endless browsing and watchlists saved to your account.",
 		category: "Media Discovery",
 		scope: "Frontend · Data & Motion",
 		year: "2026",
@@ -335,19 +335,19 @@ export const PROJECTS: Project[] = [
 		repo: "https://github.com/Pappyjay23/Cinera",
 		details: {
 			summary:
-				"Cinera is a high-fidelity movie discovery PWA designed to remove the friction of browsing large media libraries. It pairs a cinematic hero engine with debounced search, infinite scroll and Supabase-backed watchlists, turning movie discovery into a fluid, immersive experience.",
+				"Cinera is a movie discovery app built to make browsing large film catalogues feel effortless. It pairs a cinematic featured-movie area with fast search, seamless infinite scrolling and watchlists that stay synced to each account. Motion and careful loading are used throughout so posters, previews and details arrive smoothly instead of popping in.",
 			highlights: [
-				"Cinematic hero engine with parallel backdrop/preview pre-loading and binary loading states that prevent progressive-loading stutter",
-				"Debounced search plus Intersection Observer infinite scroll for responsive browsing of large catalogues",
-				"Supabase-backed bookmarks using a composite key design to keep watchlist data consistent",
-				"TanStack Query server-state caching and GSAP motion layered into an installable PWA",
+				"A cinematic featured area that loads artwork and previews together, then reveals them only when fully ready — no half-loaded flicker",
+				"Search that waits until you pause typing before querying, and endless scrolling that loads more as you approach the bottom",
+				"Watchlists saved to each account, with a data model that prevents duplicate or mismatched entries",
+				"Smooth motion and smart data caching under the hood, packaged as an installable app that feels native on desktop and mobile",
 			],
 			whatWasBuilt:
-				"I engineered the discovery experience end to end: a cinematic hero with preloaded backdrop and preview assets, a global debounced search, infinite scroll built on Intersection Observer, and a bookmarking system backed by Supabase using composite keys for data integrity. TanStack Query handles server-state caching and request deduplication, while GSAP drives the motion layer.",
+				"Cinera is built with React, TypeScript, TanStack Query, Supabase, GSAP, Tailwind CSS and a progressive web app setup. It includes a cinematic hero with preloaded backdrops and previews, global search that waits for a pause in typing, infinite scrolling, and a watchlist that stores bookmarks per user in Supabase with identifiers that prevent duplicate entries. TanStack Query handles caching, retries and request deduplication, while GSAP drives transitions without blocking the interface.",
 			theApproach:
-				"The architecture focused on intelligent state management and fluid motion. TanStack Query centralises server-state caching and error/loading states, while GSAP handles transitions without blocking interaction. Binary loading states — where media appears only once fully decoded — prevent the visual stutter common in media-heavy apps, and the PWA setup keeps the experience app-like across devices.",
+				"The architecture focused on keeping a data-heavy interface calm and responsive. TanStack Query centralises server state so screens share cached data and avoid duplicate requests, while loading and error states are handled consistently. Search waits for a pause in typing to avoid a flood of requests, and infinite scroll uses the browser's Intersection Observer API to fetch more movies only when they're needed. Media appears only after it is fully decoded, which avoids the choppy loading common in image-heavy apps, and the installable app setup keeps the experience app-like across devices.",
 			theResult:
-				"A Progressive Web App that mirrors the performance and aesthetic depth of a native app while handling high-density media. Cinera shows how scalable frontend architecture and deliberate motion can make content discovery feel effortless.",
+				"A polished movie discovery app that feels fast and fluid even with large, image-heavy catalogues. Cinera shows how scalable frontend architecture, thoughtful data fetching and deliberate motion can make everyday browsing feel effortless.",
 		},
 		screenshots: [
 			{
@@ -358,12 +358,12 @@ export const PROJECTS: Project[] = [
 			{
 				src: "/projects/cinera/watchlist.png",
 				alt: "Cinera personal watchlist showing a grid of saved movies and filters",
-				caption: "Watchlist — persistent Supabase-backed bookmarks",
+				caption: "Watchlist — saved movies synced to your account",
 			},
 			{
 				src: "/projects/cinera/hero.png",
 				alt: "Cinera cinematic hero screen for Ray Gunn with genre tags, play trailer and more info actions",
-				caption: "Cinematic hero — preloaded backdrop and motion layer",
+				caption: "Cinematic hero — smooth preloaded artwork and motion",
 			},
 		],
 	},
