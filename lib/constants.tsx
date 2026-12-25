@@ -1,6 +1,7 @@
 import { DiJavascript1 } from "react-icons/di";
 import { FaXTwitter } from "react-icons/fa6";
 import {
+	SiDocker,
 	SiExpress,
 	SiFigma,
 	SiFirebase,
@@ -27,6 +28,7 @@ import {
 	SiVite,
 	SiVitest,
 	SiVuedotjs,
+	SiZod,
 } from "react-icons/si";
 import { TbBrandReactNative } from "react-icons/tb";
 import { VscDebugAlt } from "react-icons/vsc";
@@ -140,7 +142,7 @@ export const PROJECTS: Project[] = [
 		title: "ThreadX",
 		slug: "threadx",
 		description:
-			"A full-stack chat app for teams — group rooms, direct messages, replies, image sharing, live typing indicators and secure sign-in.",
+			"A full-stack real-time chat app for teams — group rooms, direct messages, replies, image sharing, live presence and typing, plus a one-click live demo.",
 		category: "Real-Time Messaging",
 		scope: "Full-stack · Real-time",
 		year: "2026",
@@ -148,44 +150,55 @@ export const PROJECTS: Project[] = [
 		featured: true,
 		image: "/projects/threadx-cover.png",
 		imageAlt:
-			"ThreadX chat workspace showing a conversation thread, new-message divider and message composer",
+			"ThreadX chat workspace showing the Product Launch group conversation with reply previews and a chat list including an unread Design Crit badge",
 		tech: [
 			"React 19",
 			"TypeScript",
+			"Vite 7",
+			"TanStack Query",
 			"Express 5",
 			"Socket.IO",
 			"MongoDB",
 			"Arcjet",
-			"Tailwind CSS",
 		],
 		link: "https://threadx-vp.vercel.app",
 		repo: "https://github.com/Pappyjay23/threadx",
 		details: {
 			summary:
-				"ThreadX is a full-stack messaging app for teams. It supports direct messages, group rooms with admin controls, threaded replies, image sharing and live typing indicators. Messages appear instantly while the app confirms delivery and saves them in the background, so a conversation never feels like it is waiting on the network.",
+				"ThreadX is a full-stack real-time messaging app for teams. It covers direct chats, group rooms with admin controls, replies, image sharing, pinned conversations, unread badges, typing indicators, presence and message deletion — and updates live across every open tab. Messages appear instantly, then reconcile with the server in the background. A pre-seeded demo opens in one click, and the app pairs secure sign-in and abuse protection with the operational pieces a real deployment needs.",
 			highlights: [
-				"Real-time messaging with group rooms, admin controls, threaded replies, image sharing, typing indicators and unread markers",
-				"Messages appear instantly and stay in sync — the interface updates first while delivery and database saves happen in the background",
-				"Secure sign-in with email/password and Google, plus automatic protection against abuse, spam and bad requests before they reach the API",
-				"One TypeScript codebase from frontend to API, with typed validation, predictable state management and an installable, mobile-friendly app shell",
+				"One-click demo opens a seeded workspace with group chats, unread badges, replies and an image message — no sign-up needed",
+				"Real-time messaging stays in sync across tabs and devices: presence, typing, unread counts, read receipts, pins, deletions and group changes update live",
+				"Security built for production: rotating sessions with reuse detection, redirect-based Google sign-in, server-side permission checks on every conversation and per-IP abuse protection",
+				"Operations-ready API with structured request logs, health and readiness checks, graceful shutdown, Docker setup and 64 backend + 32 frontend + 4 browser tests across four automated CI jobs",
 			],
 			whatWasBuilt:
-				"ThreadX is built as a full-stack TypeScript app: a React 19 frontend, an Express 5 API, a Socket.IO real-time layer and MongoDB for storage. It includes group rooms with admin controls, direct messages, nested replies, image uploads through Cloudinary, message sending that feels instant, typing and presence indicators, and an installable web app that works well on mobile. Validation is handled with Zod and client state with Zustand.",
+				"ThreadX is a TypeScript monorepo with a React 19 + Vite 7 PWA frontend and an Express 5 + Socket.IO + MongoDB backend. TanStack Query manages chats, contacts and paginated message history, prefetches a conversation on hover and handles optimistic sends with rollback; Zustand holds only UI state. The product includes direct and group chats, admin controls, replies, pinned conversations, unread badges, server-signed image uploads through Cloudinary, typing and presence indicators, plus an error boundary and accessible dialogs and lightbox. The API adds structured request logs, health and readiness checks, Zod validation, graceful shutdown, startup config checks and a non-root Docker image with Compose support. Redesigned transactional emails cover welcome, password-reset and password-updated messages, and GitHub Actions runs separate backend, frontend, E2E and Docker jobs.",
 			theApproach:
-				"The main challenge was making chat feel instant without letting the interface drift out of sync with the server. Real-time updates are separated from database writes: a message appears immediately, the real-time layer broadcasts it to other participants, and MongoDB saves it without blocking the sender. Security is layered on top — signed-in session tokens and Google sign-in verify identity, while rate limiting, bot detection and request validation block abuse before it reaches the API. Inputs are validated again at the boundary, so bad data is rejected early.",
+				"The hard parts were keeping real-time state trustworthy and making a free-tier deployment feel dependable. Socket events write directly into the TanStack Query cache, so unread counts, read receipts, typing, presence and deletions stay consistent across every tab; optimistic messages carry a temporary ID and reconcile without duplicates. On the API, each socket re-authenticates on connect and reconnect, while access tokens live only in memory and refresh tokens rotate in httpOnly cookies with reuse detection that revokes the whole token family if an old token is replayed. Google sign-in uses a redirect flow with server-side code exchange, CSRF state and verified-email checks. Every conversation route checks membership and authority, inputs are validated at the boundary, uploads are signed for one specific folder and file type, and Arcjet rate limits auth and API traffic by IP. Before sign-in, the app probes /ready rather than /health so content blockers cannot break the check, renders the landing page immediately and shows an explicit \"waking the demo server\" note when the free-tier API is asleep. Backend and frontend tests, browser tests and a Docker build all run automatically on every push and pull request.",
 			theResult:
-				"A fast, secure and responsive chat platform that demonstrates end-to-end ownership of a real-time product — API design, live messaging, database persistence, authentication, abuse protection and a polished interface. The codebase is written in TypeScript across the frontend and backend, making it straightforward to maintain and extend.",
+				"A production-minded real-time platform that feels instant while staying consistent, secure and observable under real deployment constraints. ThreadX demonstrates end-to-end ownership across product design, React and TypeScript frontend architecture, WebSocket systems, authentication and token security, database modelling, operational readiness, testing and CI. The live demo lets visitors explore a seeded workspace immediately, and the included demo personas make it possible to test live chat between two browser windows.",
 		},
 		screenshots: [
 			{
-				src: "/projects/threadx/landing.png",
-				alt: "ThreadX landing page with the message workspace for structured conversation and call-to-action buttons",
-				caption: "Marketing landing page with product overview",
+				src: "/projects/threadx/dashboard.png",
+				alt: "ThreadX demo workspace showing seeded conversations including Tobi Adeyemi, Ada Mensah, Product Launch, Design Crit with an unread badge, and Maya Chen",
+				caption: "Demo workspace — seeded conversations, pinned chat and unread badge",
 			},
 			{
-				src: "/projects/threadx/auth.png",
-				alt: "ThreadX sign-in screen offering Google sign-in and email/password authentication",
-				caption: "Secure sign-in with email/password and Google",
+				src: "/projects/threadx/group-chat.png",
+				alt: "ThreadX Product Launch group conversation showing messages between Demo, Ada and Tobi with a reply preview and the message composer",
+				caption: "Group chat — reply previews in a live Product Launch conversation",
+			},
+			{
+				src: "/projects/threadx/landing.png",
+				alt: "ThreadX landing page with the headline Your workspace for structured conversation, Try the live demo and Sign In buttons, and a workspace preview",
+				caption: "Landing page — Try the live demo and workspace preview",
+			},
+			{
+				src: "/projects/threadx/login.png",
+				alt: "ThreadX sign-in page with Try the live demo, Continue with Google, email and password fields, and a create account link",
+				caption: "Sign in — email/password, Google and live-demo shortcut",
 			},
 		],
 	},
@@ -400,7 +413,7 @@ export const STACK_CATEGORIES = [
 		title: "State Management",
 		tools: [
 			{ name: "Redux", icon: <SiRedux /> },
-			{ name: "React Query", icon: <SiReactquery /> },
+			{ name: "TanStack Query", icon: <SiReactquery /> },
 		],
 	},
 	{
@@ -418,8 +431,10 @@ export const STACK_CATEGORIES = [
 		tools: [
 			{ name: "Git", icon: <SiGit /> },
 			{ name: "GitHub", icon: <SiGithub /> },
+			{ name: "Docker", icon: <SiDocker /> },
 			{ name: "Vite", icon: <SiVite /> },
 			{ name: "Vitest", icon: <SiVitest /> },
+			{ name: "Zod", icon: <SiZod /> },
 			{ name: "Jest", icon: <SiJest /> },
 			{ name: "React Testing Library", icon: <SiTestinglibrary /> },
 			{ name: "Playwright", icon: <VscDebugAlt /> },
