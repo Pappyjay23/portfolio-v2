@@ -203,6 +203,70 @@ export const PROJECTS: Project[] = [
 		],
 	},
 	{
+		title: "Cinera",
+		slug: "cinera",
+		description:
+			"A cinematic movie and TV discovery app with a personal watchlist — statuses, ratings and notes, a full-screen trailer theater and a one-click demo.",
+		category: "Media Discovery",
+		scope: "Frontend · Data, Motion & PWA",
+		year: "2026",
+		role: "Solo build — design & engineering",
+		featured: true,
+		image: "/projects/cinera-cover.png",
+		imageAlt:
+			"Cinera home hero featuring The Odyssey artwork, genre tags, Play Trailer and More info buttons, with a one-click Try demo action",
+		tech: [
+			"React 19",
+			"TypeScript",
+			"Vite 7",
+			"TanStack Query",
+			"Supabase",
+			"PWA",
+			"GSAP",
+			"Tailwind CSS v4",
+		],
+		link: "https://cinera-vp.vercel.app",
+		repo: "https://github.com/Pappyjay23/Cinera",
+		details: {
+			summary:
+				"Cinera is a cinematic movie and TV discovery app built around a personal watchlist. Visitors browse a rotating featured hero, curated rows, genre filters, search, infinite scroll and detail pages with trailers and region-aware streaming options, then sign in to save titles with a status, a 10-point rating and notes. A one-click demo opens a ready-made account, so the whole product can be tried without registering.",
+			highlights: [
+				"A personal watchlist with Want to Watch, Watching and Watched statuses, 10-point ratings, notes, filters, sorting and bookmarkable views — with instant updates, rollback and Undo",
+				"A one-click demo signs into a seeded account through the real sign-in and row-level database permissions — reset from the profile menu, with no separate guest-mode code path",
+				"A full-screen trailer theater plus rich detail pages — a responsive 16:9 player with keyboard focus handling and a YouTube fallback, alongside cast, genres and region-aware streaming providers",
+				"Measured craft: initial image requests cut from 100+ to 41–44, self-hosted fonts, a 205 KB gzipped main script, 46 automated tests in CI, strict security headers and reduced-motion-friendly animation",
+			],
+			whatWasBuilt:
+				"Cinera is built with React 19, TypeScript, Vite 7, TanStack Query, Supabase, GSAP, Tailwind CSS v4 and a Workbox-powered PWA shell. The product includes a cinematic hero, curated discovery rows, genre filters, debounced search, infinite scroll, detail pages with trailers, cast and region-aware streaming providers, and a personal watchlist with statuses, 10-point ratings, notes, sorting, filters and bookmarkable views. TanStack Query manages server state with optimistic writes, rollback and Undo; Supabase Postgres stores watchlist items behind owner-only row-level security, with versioned migrations and a demo-reset function. A lazy-loaded trailer theater handles focus and fallback states, while route splitting, responsive image sizing and self-hosted fonts keep loads light. A GitHub Actions pipeline runs lint, type-checking, 46 tests, a production build and a runtime dependency audit.",
+			theApproach:
+				"The hardest problems were data correctness and keeping a media-rich interface dependable. Watchlist rows are keyed by user, media type and media ID — because TMDB movie and TV IDs share the same numeric range and can collide — and an expand/contract database migration moved legacy bookmarks into the new table while the old app stayed online. Row-level security limits every read and write to its owner, and the demo reset runs through a restricted database function that still enforces those rules. In the browser, TanStack Query keeps cached screens consistent, applies optimistic watchlist changes and rolls them back on failure, while every loading, error and retry path is explicit. Accessibility shaped the interactions: no nested clickable controls in cards, keyboard-ready menus and dialogs, focus restoration, labelled fields and reduced-motion fallbacks. Performance was measured and tuned — smaller responsive images, hover-only backdrops, route-level code splitting and self-hosted fonts — and the trailer theater uses a standard responsive 16:9 frame inside an opaque full-screen layer with focus trapping and an external YouTube fallback.",
+			theResult:
+				"Cinera now feels like a finished consumer product rather than a demo: a cinematic discovery interface, a dependable personal watchlist, a real database with security boundaries, a responsive trailer theater, and a one-click way for anyone to try it. It demonstrates senior frontend and product engineering across data modelling, accessibility, measured performance, testing and deployment hygiene. The README documents the schema, migrations, verification steps and known limits.",
+		},
+		screenshots: [
+			{
+				src: "/projects/cinera/home.png",
+				alt: "Cinera home hero featuring The Odyssey artwork, genre tags, Play Trailer and More info buttons, a Try demo action and an Up Next preview",
+				caption: "Home — cinematic featured hero with trailer and details actions",
+			},
+			{
+				src: "/projects/cinera/watchlist.png",
+				alt: "Cinera personal watchlist showing eight saved titles with Want to Watch, Watching and Watched statuses, ratings, counts and filter controls",
+				caption: "Watchlist — statuses, ratings, filters and counts",
+			},
+			{
+				src: "/projects/cinera/movie-detail.png",
+				alt: "Cinera movie detail page for Dune: Part Two showing overview, genres, cast, Watch Trailer action and available streaming providers",
+				caption: "Movie detail — trailer, cast, genres and region-aware providers",
+			},
+			{
+				src: "/projects/cinera/trailer-theater.png",
+				alt: "Cinera trailer theater playing the Dune: Part Two trailer in a 16:9 YouTube player with an Open on YouTube fallback and close control",
+				caption: "Trailer theater — full-screen 16:9 player with focus handling",
+			},
+		],
+	},
+	{
 		title: "Vespera",
 		slug: "vespera",
 		description:
@@ -211,7 +275,7 @@ export const PROJECTS: Project[] = [
 		scope: "Frontend · Motion & Accessibility · Concept",
 		year: "2026",
 		role: "Solo build — design & engineering",
-		featured: true,
+		featured: false,
 		image: "/projects/vespera-cover.png",
 		imageAlt:
 			"Vespera landing page showing the VESPERA No. 01 fragrance bottle, editorial typography and amber accents",
@@ -320,63 +384,6 @@ export const PROJECTS: Project[] = [
 				src: "/projects/halo/quiet-ring.jpg",
 				alt: "Halo Quiet Ring footer with the jagged waveform ring and cursor silence lens",
 				caption: "Quiet Ring footer — interactive silence lens",
-			},
-		],
-	},
-	{
-		title: "Cinera",
-		slug: "cinera",
-		description:
-			"A movie discovery app with a cinematic feel — fast search, endless browsing and watchlists saved to your account.",
-		category: "Media Discovery",
-		scope: "Frontend · Data & Motion",
-		year: "2026",
-		role: "Solo build — design & engineering",
-		featured: false,
-		image: "/projects/cinera-cover.png",
-		imageAlt:
-			"Cinera Explore screen showing trending movies on desktop with the mobile movie detail screen alongside",
-		tech: [
-			"React.js",
-			"TanStack Query",
-			"Supabase",
-			"GSAP",
-			"PWA",
-			"Tailwind CSS",
-		],
-		link: "https://cinera-vp.vercel.app",
-		repo: "https://github.com/Pappyjay23/Cinera",
-		details: {
-			summary:
-				"Cinera is a movie discovery app built to make browsing large film catalogues feel effortless. It pairs a cinematic featured-movie area with fast search, seamless infinite scrolling and watchlists that stay synced to each account. Motion and careful loading are used throughout so posters, previews and details arrive smoothly instead of popping in.",
-			highlights: [
-				"A cinematic featured area that loads artwork and previews together, then reveals them only when fully ready — no half-loaded flicker",
-				"Search that waits until you pause typing before querying, and endless scrolling that loads more as you approach the bottom",
-				"Watchlists saved to each account, with a data model that prevents duplicate or mismatched entries",
-				"Smooth motion and smart data caching under the hood, packaged as an installable app that feels native on desktop and mobile",
-			],
-			whatWasBuilt:
-				"Cinera is built with React, TypeScript, TanStack Query, Supabase, GSAP, Tailwind CSS and a progressive web app setup. It includes a cinematic hero with preloaded backdrops and previews, global search that waits for a pause in typing, infinite scrolling, and a watchlist that stores bookmarks per user in Supabase with identifiers that prevent duplicate entries. TanStack Query handles caching, retries and request deduplication, while GSAP drives transitions without blocking the interface.",
-			theApproach:
-				"The architecture focused on keeping a data-heavy interface calm and responsive. TanStack Query centralises server state so screens share cached data and avoid duplicate requests, while loading and error states are handled consistently. Search waits for a pause in typing to avoid a flood of requests, and infinite scroll uses the browser's Intersection Observer API to fetch more movies only when they're needed. Media appears only after it is fully decoded, which avoids the choppy loading common in image-heavy apps, and the installable app setup keeps the experience app-like across devices.",
-			theResult:
-				"A polished movie discovery app that feels fast and fluid even with large, image-heavy catalogues. Cinera shows how scalable frontend architecture, thoughtful data fetching and deliberate motion can make everyday browsing feel effortless.",
-		},
-		screenshots: [
-			{
-				src: "/projects/cinera/movie-detail.png",
-				alt: "Cinera movie detail screen for Spider-Man: Brand New Day with poster, overview, cast and watch options",
-				caption: "Movie detail — overview, cast, genres and watch providers",
-			},
-			{
-				src: "/projects/cinera/watchlist.png",
-				alt: "Cinera personal watchlist showing a grid of saved movies and filters",
-				caption: "Watchlist — saved movies synced to your account",
-			},
-			{
-				src: "/projects/cinera/hero.png",
-				alt: "Cinera cinematic hero screen for Ray Gunn with genre tags, play trailer and more info actions",
-				caption: "Cinematic hero — smooth preloaded artwork and motion",
 			},
 		],
 	},
