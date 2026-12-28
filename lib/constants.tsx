@@ -267,6 +267,68 @@ export const PROJECTS: Project[] = [
 		],
 	},
 	{
+		title: "Eavewood",
+		slug: "eavewood",
+		description:
+			"A concept architecture studio website composed as one continuous reading — night, daylight, then night again — with seven project chapters and original drawings built entirely in code.",
+		category: "Architecture Studio",
+		scope: "Frontend · Design Systems, Motion & Accessibility · Concept",
+		year: "2026",
+		role: "Solo build — design, art direction & engineering",
+		featured: false,
+		image: "/projects/eavewood-cover.png",
+		imageAlt:
+			"Eavewood home hero showing a warm-lit lakeside house at night with the oversized eavewood wordmark behind its roofline and the headline Monumental buildings, made for the people who live in them",
+		tech: [
+			"Next.js 16",
+			"React 19",
+			"TypeScript",
+			"Tailwind CSS v4",
+			"GSAP",
+			"Playwright",
+		],
+		link: "https://eavewood-vp.vercel.app",
+		repo: "https://github.com/Pappyjay23/eavewood",
+		details: {
+			summary:
+				"Eavewood is a concept website for a fictional international architecture studio, composed as one continuous reading that moves from night to daylight and back to night. It opens on a lakeside house at night, then moves through the studio's beliefs, selected work, method, a warm-hour interior, the studio and an invitation. Seven project chapters go deeper: three flagship project books and four compact chapters pair art-directed imagery with original architectural drawings — plans, sections, elevations and exploded views — all built in code. There is no backend or contact form; the site is a frontend design-engineering showcase built around motion, accessibility and craft.",
+			highlights: [
+				"A multi-page editorial journey — Home, a seven-project work register, project chapters, Studio, Contact and a custom 404 — choreographed as one night → daylight → night reading",
+				"Every plan, section, elevation and exploded view is original inline SVG built from a shared drafting kit; project chapters are typed, data-driven and adapt to optional sections",
+				"GSAP scroll sequences reverse on scroll-back and switch to composed reduced-motion layouts, with an accessible preview dialog using focus trapping, an inert background and focus return",
+				"Documented Lighthouse 100 for Accessibility, Best Practices and SEO, self-hosted fonts, responsive AVIF/WebP, React 19 View Transitions, canonical Tailwind lint and Playwright smoke tests across Chromium and WebKit in CI",
+			],
+			whatWasBuilt:
+				"Eavewood is built with Next.js 16.5 (App Router), React 19.3, TypeScript, Tailwind CSS v4.3 and GSAP 3.15 with ScrollTrigger. It includes a choreographed Home page (hero, Belief, Selected Work, Method, Warm hour, Studio and Invitation), a work register with a sticky preview plate and a native-DOM preview dialog using GSAP FLIP, seven project chapters (three flagship books and four compact chapters) with code-built SVG drawings and captions, a Studio page with capabilities and team, a Contact page with a copy-address interaction and live status, and a custom 404. Content is typed locally; there is no backend, form service, cookie or analytics. Art-directed project imagery was generated with Google Flow, while every architectural drawing is original code.",
+			theApproach:
+				"The project treats motion, accessibility and design-system rules as one system. GSAP timelines move only transform and opacity, scrub smoothly, reverse when visitors scroll back and clean up via gsap.matchMedia(), while every pinned or animated chapter has a static reduced-motion alternative with no hidden content. A semantic colour-role layer and a 1200px rail keep styling consistent, enforced by a custom canonical Tailwind class check. Accessibility shaped the interactions: the Selected Work dialog traps focus and restores it, makes the background inert and locks scroll; reading plates use real pressed-state buttons with an always-visible legend; the copy-address action reports through a live region and falls back when clipboard access is unavailable. Route craft uses React 19 View Transitions and CSS-only cover entrances while preserving Back and Forward scroll restoration. Responsive image sizes, aspect-ratio-aware hero layers and self-hosted variable fonts keep the image-heavy site fast.",
+			theResult:
+				"Eavewood is a complete fictional studio website that feels authored rather than templated: a consistent visual world, seven project narratives, original technical drawings and motion that respects both performance and accessibility. It demonstrates senior design-engineering across art direction, design systems, Next.js architecture, scroll choreography, SVG illustration, accessibility and browser testing. The Playwright suite runs across Chromium and WebKit in CI, and the repository documents the motion system, visual rules and asset provenance.",
+		},
+		screenshots: [
+			{
+				src: "/projects/eavewood/home-hero-desktop.jpg",
+				alt: "Eavewood home hero showing a warm-lit cantilevered lakeside house at night, the oversized eavewood wordmark behind the roofline, and the headline Monumental buildings, made for the people who live in them",
+				caption: "Home — After hours: night-house hero and wordmark behind the roofline",
+			},
+			{
+				src: "/projects/eavewood/work-register-desktop.jpg",
+				alt: "Eavewood Selected Work register with hairline project rows including Northlight Hall and Solstice Hall beside a sticky preview plate",
+				caption: "Selected Work — register rows and sticky preview plate",
+			},
+			{
+				src: "/projects/eavewood/northlight-book-desktop.jpg",
+				alt: "Northlight Hall project book showing a ground floor plan, long section and north elevation drawn as SVG line drawings",
+				caption: "Northlight Hall — project book with code-built plan, section and elevation",
+			},
+			{
+				src: "/projects/eavewood/ashgrove-warm-hour-desktop.jpg",
+				alt: "Ashgrove Retreat Warm hour chapter showing a full-bleed golden-hour interior of concrete, oak and glass with a caption",
+				caption: "Ashgrove Retreat — Warm hour interior chapter",
+			},
+		],
+	},
+	{
 		title: "Vespera",
 		slug: "vespera",
 		description:
