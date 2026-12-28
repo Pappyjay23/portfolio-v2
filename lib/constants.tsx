@@ -117,9 +117,9 @@ export const PROJECTS: Project[] = [
 		},
 		screenshots: [
 			{
-				src: "/projects/orbitdesk/home.jpg",
-				alt: "OrbitDesk home dashboard with pinned world clocks, currency converter, finance summary, today's tasks and Search, Sync and Focus controls",
-				caption: "Home — pinned clocks, finance overview and today's tasks",
+				src: "/projects/orbitdesk/tasks.jpg",
+				alt: "OrbitDesk Task Manager showing upcoming tasks with local deadlines, original time-zone references, categories, priorities and an Export .ics control",
+				caption: "Tasks — local deadlines, original time zone and .ics export",
 			},
 			{
 				src: "/projects/orbitdesk/meeting-planner.jpg",
@@ -245,14 +245,14 @@ export const PROJECTS: Project[] = [
 		},
 		screenshots: [
 			{
-				src: "/projects/cinera/home.png",
-				alt: "Cinera home hero featuring The Odyssey artwork, genre tags, Play Trailer and More info buttons, a Try demo action and an Up Next preview",
-				caption: "Home — cinematic featured hero with trailer and details actions",
-			},
-			{
 				src: "/projects/cinera/watchlist.png",
 				alt: "Cinera personal watchlist showing eight saved titles with Want to Watch, Watching and Watched statuses, ratings, counts and filter controls",
 				caption: "Watchlist — statuses, ratings, filters and counts",
+			},
+			{
+				src: "/projects/cinera/watchlist-editor.png",
+				alt: "Cinera watchlist editor sheet for Severance showing status options, a 10-point star rating, a personal note and a remove action",
+				caption: "Watchlist editor — status, rating and notes",
 			},
 			{
 				src: "/projects/cinera/movie-detail.png",
@@ -307,9 +307,9 @@ export const PROJECTS: Project[] = [
 		},
 		screenshots: [
 			{
-				src: "/projects/eavewood/home-hero-desktop.jpg",
-				alt: "Eavewood home hero showing a warm-lit cantilevered lakeside house at night, the oversized eavewood wordmark behind the roofline, and the headline Monumental buildings, made for the people who live in them",
-				caption: "Home — After hours: night-house hero and wordmark behind the roofline",
+				src: "/projects/eavewood/home-selected-work.jpg",
+				alt: "Eavewood home Selected Work sheet showing four daylight project plates for Northlight Hall, Solstice Hall, Ashgrove Retreat and Highwater Tower",
+				caption: "Home — Selected Work sheet with four project plates in daylight",
 			},
 			{
 				src: "/projects/eavewood/work-register-desktop.jpg",
